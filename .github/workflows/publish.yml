@@ -9,10 +9,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          cat Archive-Setup.part0 Archive-Setup.part1 > Archive-Setup-1.0.0.exe
-          echo "99c3aa68860f4036c768cf847deafa9b77f484504a33f16adbc4c9f5551ace4e  Archive-Setup-1.0.0.exe" | sha256sum -c -
+          V=$(cat VERSION)
+          cat Archive-Setup.part0 Archive-Setup.part1 > Archive-Setup-$V.exe
+          echo "$(cat SHA256)  Archive-Setup-$V.exe" | sha256sum -c -
+          echo "V=$V" >> $GITHUB_ENV
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0.0 --yes --cleanup-tag || true
-          gh release create v1.0.0 Archive-Setup-1.0.0.exe --title "Archive 1.0.0" --notes "Download Archive-Setup-1.0.0.exe below and double-click it."
+          gh release create v$V Archive-Setup-$V.exe --title "Archive $V" --notes "Download Archive-Setup-$V.exe and open it. If Archive is already installed, it updates it and keeps your documents."
