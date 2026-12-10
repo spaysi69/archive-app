@@ -1,14 +1,27 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows.
+Desktop digital archive for Windows. Current version: **1.1.0** (see `VERSION`).
 
 ## Install
 
-1. Click the green **Code** button above, then **Download ZIP**.
-2. Unzip the downloaded file (right-click → *Extract All…*).
-3. Open the extracted folder and double-click **Install.bat**.
-4. The Archive installer opens: choose the language and click through. A shortcut appears on the Desktop and in the Start menu.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.1.0.exe` and double-click it.
+
+Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
 Windows may show *"Windows protected your PC"* because the app is not code-signed yet: click **More info**, then **Run anyway**.
 
-The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB; `Install.bat` joins them and starts the installer.
+## Update
+
+Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
+
+For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.1.0
+
+- New installer in the archive's own colours. It installs per user, with no administrator rights and no folder to choose, and it updates an existing installation in place.
+- The opening film plays in a small window of its own while the archive loads.
+- The AI (Gemini or OpenRouter) now reads only the text from OCR or from the PDF. It never receives the file itself. A document with no readable text gets a clear message instead of an error.
+
+## Files
+
+The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file.
