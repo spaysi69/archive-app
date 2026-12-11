@@ -1,10 +1,10 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.3.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.4.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.3.0.exe` and double-click it.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.4.0.exe` and double-click it.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -15,6 +15,14 @@ Windows may show *"Windows protected your PC"* because the app is not code-signe
 Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.4.0
+
+- The "Suggested by Gemini" line and the AI badges are gone.
+- Edit a filed document right in the side panel: click the title, subject, date or notes, type, and it saves by itself ("Enregistré" appears). Enter or Escape finishes.
+- Without AI, the subject is now taken from the opening sentences of the letter, so it no longer just repeats the title.
+- The Delete key discards the document you are looking at in "À classer".
+- At most three notifications stay on screen at once.
 
 ## What changed in 1.3.0
 
