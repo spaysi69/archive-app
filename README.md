@@ -1,10 +1,10 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.1.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.2.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.1.0.exe` and double-click it.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.2.0.exe` and double-click it.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -15,6 +15,12 @@ Windows may show *"Windows protected your PC"* because the app is not code-signe
 Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.2.0
+
+- **Choose your scanner.** The Numériser button opens a scanner picker the first time. It lists every scanner Windows knows about, finds network scanners nearby (eSCL/AirScan, which most recent multifunction printers speak, with no driver needed), and lets you add a network scanner by its IP address. The choice is remembered. Change it later in Réglages → Scanner, or with Ctrl K → "Choisir le scanner".
+- **Scan settings.** Choose the glass, the document feeder or both sides; colour, grey or black and white; and 200, 300 or 600 dpi. Several pages from the feeder become one PDF. On Windows you can also open the scanner's own window, with the maker's settings and preview.
+- **Clear messages.** Paper jam, empty feeder, scanner busy or offline, and so on, instead of "scanner not found".
 
 ## What changed in 1.1.0
 
