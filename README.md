@@ -1,10 +1,10 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.2.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.3.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.2.0.exe` and double-click it.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.3.0.exe` and double-click it.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -15,6 +15,13 @@ Windows may show *"Windows protected your PC"* because the app is not code-signe
 Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.3.0
+
+- **Fixed:** Écarter (discard), Retirer (remove) and Réanalyser did nothing. Their confirmation always answered "no".
+- **A simpler side panel:** only the title, the subject, the document date and your notes, under the archive number. The subject is the AI's summary of the document; without AI, it is the document's own "Objet :" line. Empty fields offer a link to fill them in.
+- **The date has a calendar picker.**
+- **Fixed:** discarding a document while it is still being read no longer causes an error.
 
 ## What changed in 1.2.0
 
