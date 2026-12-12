@@ -1,10 +1,10 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.4.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.5.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.4.0.exe` and double-click it.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.5.0.exe` and double-click it.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -15,6 +15,16 @@ Windows may show *"Windows protected your PC"* because the app is not code-signe
 Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.5.0
+
+- **Accounts.** Everyone signs in. The first account is `admin`, password `admin`: change it from the account menu (bottom left) → *Changer mon mot de passe*.
+- **Permissions, set by the administrator** (account menu → *Utilisateurs et droits*): which documents a person sees (all, some types, or only their own and those shared with them), which fields they can edit (number, title, subject, date, notes), and whether they can add/scan/file, share, export or remove. New accounts start as read-only with notes editable.
+- **Sharing.** Share a document with colleagues, with a message. It arrives in their *Partagés avec moi* view, with a notification.
+- **History.** Each document shows who added it, who changed it, and what it said before, with a *Rétablir* (restore) button.
+- **Lock.** Ctrl L locks the screen; it also locks itself after 15 minutes without activity (adjustable in Settings).
+- **Several computers.** Put the archive in a shared network folder and open that folder on each computer: accounts and documents are shared, and changes appear on the others within seconds.
+- A new sign-in screen, and stars ("Suivis") are now personal to each account.
 
 ## What changed in 1.4.0
 
