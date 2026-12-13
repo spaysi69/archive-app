@@ -1,20 +1,33 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.6.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.7.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.6.0.exe` and double-click it.
+**Recommended: one command, no blue Windows warning.** Open PowerShell (Windows key, type *PowerShell*, Enter) and paste:
+
+```
+irm https://raw.githubusercontent.com/spaysi69/archive-app/main/install.ps1 | iex
+```
+
+It downloads the latest installer, checks its SHA-256 fingerprint against the one published here, and opens it. The same command also updates an existing installation.
+
+Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.7.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
-Windows may show *"Windows protected your PC"* because the app is not code-signed yet: click **More info**, then **Run anyway**.
-
 ## Update
 
-Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
+From version 1.7.0 on, Archive updates itself: when a new version is published it says so, and **Mettre à jour** (account menu, or Settings → *Mises à jour*) downloads it, verifies it and restarts Archive, with no Windows warning. Documents, accounts and settings are kept.
+
+By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.7.0
+
+- **Updates from inside the app.** Archive checks for a new version twice a day and shows *Archive x.y.z est disponible*. One click downloads it, checks its SHA-256 fingerprint, installs it silently and reopens Archive. Because the app downloads the file itself, the blue SmartScreen warning does not come up for updates.
+- **Install with one PowerShell command** (see *Install*), which also avoids the warning on the first installation.
 
 ## What changed in 1.6.0
 
