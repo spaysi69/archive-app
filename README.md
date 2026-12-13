@@ -1,10 +1,10 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.5.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.6.0** (see `VERSION`).
 
 ## Install
 
-Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.5.0.exe` and double-click it.
+Take the installer from the **Releases** page (on the right): download `Archive-Setup-1.6.0.exe` and double-click it.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -15,6 +15,13 @@ Windows may show *"Windows protected your PC"* because the app is not code-signe
 Download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.6.0
+
+- **Corbeille (trash).** Removing a document now shows *Annuler* for a few seconds; whoever removed it can still undo it for 15 minutes. The administrator sees every removed document (account menu → *Corbeille*): who removed it and when, *Rétablir* to put it back (under a new number if its number was given out since), or *Supprimer définitivement*.
+- **Daily backups.** Settings → *Sauvegardes* (administrator): choose a folder on another drive, a USB stick or a network folder. Every day the first computer that opens the archive copies the register, the accounts and any new document files there, keeping the last 7, 30 or 90 days. *Sauvegarder maintenant* runs one at once; a *LISEZMOI.txt* in the folder explains how to restore. The administrator is warned at sign-in when backups are off, failing or late.
+- **A new sign-in screen animation.** The register draws itself in, the emblem opens, a scanner beam reads the lines, and signing in opens the archive from the button.
+- **French by default, everywhere:** the installer, the Windows dialogs, date fields (dd/mm/yyyy), sizes (Ko, Mo), the CSV export (French headings, `;` separator for Excel) and every error message, including the AI's.
 
 ## What changed in 1.5.0
 
