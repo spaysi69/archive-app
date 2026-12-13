@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.7.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.8.0** (see `VERSION`).
 
 ## Install
 
@@ -12,7 +12,7 @@ irm https://raw.githubusercontent.com/spaysi69/archive-app/main/install.ps1 | ie
 
 It downloads the latest installer, checks its SHA-256 fingerprint against the one published here, and opens it. The same command also updates an existing installation.
 
-Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.7.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
+Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.8.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -20,9 +20,18 @@ Without a release: click the green **Code** button, **Download ZIP**, unzip it, 
 
 From version 1.7.0 on, Archive updates itself: when a new version is published it says so, and **Mettre à jour** (account menu, or Settings → *Mises à jour*) downloads it, verifies it and restarts Archive, with no Windows warning. Documents, accounts and settings are kept.
 
+From 1.8.0 on, an update downloads **only the files that changed** (usually a few hundred KB instead of the whole 118 MB installer). The list of files and their fingerprints is in `updates/manifest.json`, and each file is kept once, compressed, in `updates/files/`. The whole installer is only fetched again when the engine underneath (Electron) changes.
+
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.8.0
+
+- **Small updates.** Updating from inside the app now downloads only the files that changed since your version, each one checked against its SHA-256 fingerprint, and Archive restarts on the new version. A typical update is a few hundred KB.
+- **Safe updates.** The new version is assembled next to the installed one. If it ever failed to start, Archive goes back to the installed version on its own.
+
+Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full download, one last time; from 1.8.0 on, updates are small.
 
 ## What changed in 1.7.0
 
