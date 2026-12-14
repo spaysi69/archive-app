@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.8.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.9.0** (see `VERSION`).
 
 ## Install
 
@@ -12,7 +12,7 @@ irm https://raw.githubusercontent.com/spaysi69/archive-app/main/install.ps1 | ie
 
 It downloads the latest installer, checks its SHA-256 fingerprint against the one published here, and opens it. The same command also updates an existing installation.
 
-Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.8.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
+Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.9.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -25,6 +25,18 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.9.0
+
+- **Inventaire des biens meubles: a separate desk.** Sign in with `inventory` / `inventory` (change the password afterwards) and Archive opens a dashboard of its own for the commune's movable property instead of the documents. The administrator can also open it from the account menu → *Inventaire des biens meubles*.
+- **Nothing is written before it reaches the warehouse.** *Nouvelle entrée en magasin* records a delivery (supplier, BL, invoice, O.P, purchase order) and gives each item its number in the register's own format, `CAM-MMB-0001-6`, with the check digit printed on the labels. Grouped items (12 chairs) can share one number with NBR = 12. Existing furniture already in the offices is registered once with *Reprise de l'existant*, with its location.
+- **Then every movement is a numbered, printable slip:** assignment to a service, office and holder, transfer, return to the warehouse, repair out and back, loss or theft, found again, reform proposal, reform minutes (commission), final disposal (sale, destruction, donation), and cancellation of a line entered by mistake (the number is never reused).
+- **The paper register and the labels.** For each item the app says on which sheet, page and line of the printed A3 register it goes, and keeps track of what is still to copy and which labels are still to stick. It prints more register pages and more label sheets (from 0211 on) in exactly the same design, and can skip the labels already used on a sheet.
+- **Annual count (récolement).** Start the count, choose the office you are in, and scan each label with a USB barcode reader, the computer's camera, or by typing the number. The app shows what is still unseen, what was found in another office, and unknown labels; at the end it updates the locations and prints the minutes.
+- **Statistics:** items in service, purchase and net value (straight-line depreciation per section), what is waiting in the warehouse, condition of the equipment, acquisitions by year, items per service, and a to-do list (labels, register lines, long repairs, worn-out items, warranties ending, count not done this year).
+- **Every form and template**, in French and Arabic, filled or blank: receipt slip and minutes, assignment, transfer, return, repair, loss, reform, disposal, item and vehicle cards, vehicle logbook, office inventory sheet, holder sheet and clearance on departure, count sheets, count minutes, committee orders, patrimony statement at 31/12, journal of movements, procedure guide, and Excel exports.
+- **Training mode:** a separate copy full of fictional examples to learn on; the real register is never touched.
+- The inventory is saved inside the archive, backed up every day with it, and shared between computers like the documents.
 
 ## What changed in 1.8.0
 
