@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.9.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.9.1** (see `VERSION`).
 
 ## Install
 
@@ -12,7 +12,7 @@ irm https://raw.githubusercontent.com/spaysi69/archive-app/main/install.ps1 | ie
 
 It downloads the latest installer, checks its SHA-256 fingerprint against the one published here, and opens it. The same command also updates an existing installation.
 
-Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.9.0.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
+Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.9.1.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -25,6 +25,10 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.9.1
+
+- Windows that open over the screen (forms, the item panel) no longer slide under the window buttons at the top right, so their close button can always be clicked, also on small screens and in Arabic.
 
 ## What changed in 1.9.0
 
