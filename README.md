@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.9.1** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.0** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,15 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.0
+
+- **Simpler inventory desk.** Seven menu entries instead of ten. *Biens* now holds the whole register with three tabs (all items, warehouse, disposals). The home page shows what to do and the latest movements first. When items are selected, the two most likely actions are shown, and the rest are under *Plus*.
+- **One number per batch.** A delivery of 20 identical PCs now gets one inventory number and one QR label by default (NBR = 20). You can tick "one label per piece" on a line, split a batch later (*Diviser le lot*), or assign only part of it: the pieces that leave get their own number.
+- **Shorter delivery form.** Delivery note, invoice, payment order, budget line and committee fold away under *Pièces justificatives*. Category, condition and serial numbers are under *Plus de détails*.
+- **Public QR page (optional).** When switched on in the inventory settings, the QR code on new labels opens a public page with the item's description, section, condition and the service where it is. The page never shows holder names, prices or documents. The page is in `inventaire/`; the app publishes `inventaire/data.json` with a GitHub token saved encrypted on the PC.
+- **PDFs.** Page footers sit in the bottom margin with page numbers, and no longer run into tables that continue on the next page. The reception report has a single conformity statement for the whole delivery instead of a "Conforme oui/non" box on each line, and a quantity column.
+- **Smaller window buttons** (minimise, maximise, close) in round, Mac-style dots on Windows.
 
 ## What changed in 1.9.1
 
@@ -100,4 +109,4 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 
 ## Files
 
-The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file.
+The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
