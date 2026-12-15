@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.1** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.2** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.2
+
+- **The Division list works on existing archives.** The organisation chart is now applied by itself when the archive opens, with no button to press: the three divisions come first, then the Direction and the Présidence. Services that hold items keep them.
+- **One lot, several places.** When you assign a lot (for example 10 PCs), you can add as many destinations as you need, each with its number of pieces, division, service, bureau and holder: 3 here, 3 there, and the rest stays in the warehouse. Each destination gets its own number, its own label and its own assignment slip to sign. A counter shows how many pieces are placed and how many are left, and turns red if there are too many.
 
 ## What changed in 1.10.1
 
