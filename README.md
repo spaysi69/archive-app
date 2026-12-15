@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.0** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.1** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.1
+
+- The window buttons (minimise, maximise, close) now respond to clicks on every screen, the inventory included. Before, the inventory's header took their corner for the title bar. They also always show their symbols: −, □ and ×.
+- **Places follow the commune's organisation chart.** When you assign an item, choose the *Division*, then the *Service*, then the *Bureau* from lists (Direction des Services Communaux → 3 divisions → their services → their bureaux, in French and Arabic). *Autre lieu…* is still there for a meeting room or a depot.
+- Existing archives keep their data: *Services* shows an **Appliquer l'organigramme** button. It puts each service under its division, adds the missing services and bureaux, and keeps any old service that still holds items.
+- **Tout remettre à zéro** (Paramètres, for testing): erases the items, documents, holders and annual inventories after you type EFFACER. Settings stay, and a full copy is kept in the `.archive` folder. In training mode it only resets the training copy. The document archive is not touched.
 
 ## What changed in 1.10.0
 

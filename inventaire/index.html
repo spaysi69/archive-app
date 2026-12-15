@@ -93,7 +93,7 @@
     }
     var it = f.it, s = SEC[it.s] || ['', it.s, '', '#ccc', '#fff'], st = ST[it.st] || [it.st, '', '#999'], cd = COND[it.e];
     var parts = f.code.split('-');
-    var where = it.sv ? esc(it.sv) + (it.l ? ' · ' + esc(it.l) : '') + (it.sa ? '<div class="ar-l">' + esc(it.sa) + '</div>' : '') : (it.st === 'magasin' ? 'Magasin communal' : '—');
+    var where = it.sv ? esc(it.sv) + (it.l ? '<div>' + esc(it.l) + '</div>' : '') + (it.sa ? '<div class="ar-l">' + esc(it.sa) + (it.la ? ' · ' + esc(it.la) : '') + '</div>' : '') : (it.st === 'magasin' ? 'Magasin communal' : '—');
     var sub = [it.b, it.m].filter(Boolean).join(' · ');
     var rows = [
       ['Situation · الوضعية', '<span class="st" style="--s:' + st[2] + '">' + esc(st[0]) + '</span><div class="ar-l">' + esc(st[1]) + '</div>'],
