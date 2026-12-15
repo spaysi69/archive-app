@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.4** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.5** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,18 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.5
+
+- **The QR page is always up to date.**
+  - The app updates the page a second or two after each operation (instead of 15 seconds later).
+  - A computer that has the page key also sends changes made on another computer, and catches up when it starts.
+  - If the page can't be reached, the app says so and retries on its own every 30 seconds.
+  - Phones no longer keep an old copy, and an open page refreshes by itself when the inventory changes.
+- **New look for the QR page**, laid out like an official document: Royaume du Maroc / Ministère de l'Intérieur / Préfecture / Commune letterhead in French and Arabic with the emblem, an identification sheet with the inventory number, status, Division, Service and Bureau.
+- **PVs switched off for now.** No PV button, card or file any more (reception, reform, annual count). A reform is recorded with *Enregistrer la réforme*.
+- **Plain sign-in.** The round "iris" opening is replaced by a short fade.
+- **Updates from the inventory account.** *Paramètres* now has the *Mises à jour* section, and a *Mettre à jour* button appears in the sidebar when a new version is out.
 
 ## What changed in 1.10.4
 
