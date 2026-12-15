@@ -2,132 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Inventaire · Commune d'Ait Melloul</title>
-<link rel="icon" href="emblem.png">
-<style>
-  :root { --ink: #1f201d; --ink-2: #4a4b45; --ink-3: #6b6c64; --line: #e4e2da; --bg: #f6f5f0; --card: #fff; --accent: #1d6a44; }
-  * { box-sizing: border-box; margin: 0; }
-  body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; }
-  .rib { display: flex; height: 5px; } .rib i { flex: 1; } .rib i:nth-child(1) { background: #47B566; } .rib i:nth-child(2) { background: #2DAEE1; } .rib i:nth-child(3) { background: #FAEB2F; } .rib i:nth-child(4) { background: #EA212E; }
-  header { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; max-width: 560px; width: 100%; margin: 0 auto; }
-  header img { width: 46px; height: 46px; object-fit: contain; }
-  header b { display: block; font-size: 15px; } header span { font-size: 13px; color: var(--ink-3); }
-  header .ar { margin-inline-start: auto; text-align: end; font-size: 14px; font-weight: 600; }
-  main { flex: 1; padding: 6px 14px 24px; max-width: 560px; width: 100%; margin: 0 auto; }
-  .card { background: var(--card); border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgba(31,32,29,.05); overflow: hidden; }
-  .top { padding: 18px 18px 16px; border-top: 6px solid var(--c, var(--line)); }
-  .sec { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-  .sec i { width: 22px; height: 22px; border-radius: 6px 6px 11px 11px; background: var(--c); color: var(--k, #fff); font: 700 11px/22px ui-monospace, monospace; text-align: center; font-style: normal; }
-  h1 { font-size: 21px; line-height: 1.25; margin: 10px 0 4px; }
-  .sub { color: var(--ink-3); font-size: 14px; }
-  .code { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; font: 600 15px ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: .02em; background: var(--bg); border-radius: 8px; padding: 6px 10px; }
-  .code b { font-size: 19px; } .code .k { border: 1.5px solid var(--ink); border-radius: 5px; padding: 0 5px; }
-  dl { display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
-  dt, dd { padding: 11px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  dt { color: var(--ink-3); white-space: nowrap; } dd { font-weight: 500; text-align: end; }
-  dl > :nth-last-child(-n+2) { border-bottom: 0; }
-  .st { display: inline-flex; align-items: center; gap: 6px; } .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--s); }
-  .note { display: flex; gap: 10px; padding: 14px 18px; background: #f1f6f2; color: #1f4d35; font-size: 13.5px; border-top: 1px solid var(--line); }
-  .note.warn { background: #fbf1ec; color: #7a2e12; }
-  .find { margin-top: 18px; display: flex; gap: 8px; }
-  .find input { flex: 1; min-width: 0; font: 500 16px ui-monospace, monospace; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-transform: uppercase; }
-  .find input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .find button { font: 600 15px system-ui, sans-serif; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
-  .empty { padding: 28px 20px; text-align: center; color: var(--ink-2); }
-  .empty h1 { font-size: 18px; margin: 0 0 6px; }
-  .ar-l { direction: rtl; font-size: 13.5px; color: var(--ink-3); margin-top: 2px; }
-  dd .ar-l { text-align: right; }
-  footer { text-align: center; font-size: 12px; color: var(--ink-3); padding: 14px 16px 22px; }
-  .skel { height: 220px; background: linear-gradient(90deg, #eeede7 0, #f7f6f1 50%, #eeede7 100%); background-size: 200% 100%; animation: sh 1.2s infinite linear; border-radius: 16px; }
-  @keyframes sh { to { background-position: -200% 0; } }
-  @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
-</style>
-</head>
-<body>
-<div class="rib"><i></i><i></i><i></i><i></i></div>
-<header><img src="emblem.png" alt=""><div><b id="cn">Commune d'Ait Melloul</b><span>Inventaire des biens meubles</span></div><div class="ar" dir="rtl" id="cna">جماعة أيت ملول</div></header>
-<main id="m"><div class="skel"></div></main>
-<footer id="f"></footer>
 <script>
-(function () {
-  var SEC = {
-    MMB: ['01', 'Matériel et Mobilier de Bureau', 'المعدات والأثاث المكتبي', '#47B566', '#fff'],
-    INF: ['02', 'Matériel Informatique', 'العتاد المعلوماتي', '#2DAEE1', '#fff'],
-    ENG: ['03', 'Matériel et Engins Roulants', 'السيارات والآليات', '#FAEB2F', '#1f201d'],
-    DIV: ['04', 'Divers', 'مختلفات', '#EA212E', '#fff']
-  };
-  var ST = {
-    magasin: ['Au magasin communal', 'في المخزن الجماعي', '#a08a2a'], affecte: ['En service', 'في الخدمة', '#1d6a44'],
-    reparation: ['En réparation', 'في الإصلاح', '#b07400'], 'a-reformer': ['Proposé à la réforme', 'مقترح للإخراج من الخدمة', '#9a3d12'],
-    reforme: ['Réformé', 'مُخرَج من الخدمة', '#6e6e66'], perdu: ['Déclaré perdu ou volé', 'مصرح بضياعه أو سرقته', '#a8322a'], sorti: ['Sorti du patrimoine', 'خارج الممتلكات', '#6e6e66']
-  };
-  var COND = { neuf: ['Neuf', 'جديد'], bon: ['Bon', 'جيد'], moyen: ['Moyen', 'متوسط'], mauvais: ['Mauvais', 'رديء'], hs: ['Hors service', 'معطل'] };
-  var m = document.getElementById('m'), data = null;
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function norm(s) {
-    var x = String(s || '').toUpperCase().replace(/[‐-―−]/g, '-');
-    var r = x.match(/(?:CAM)?[\s-]*(MMB|INF|ENG|DIV)[\s-]*(\d{1,5})(?:[\s-]*(\d))?\s*$/);
-    if (!r) return null;
-    var n = String(parseInt(r[2], 10)); while (n.length < 4) n = '0' + n;
-    return { sec: r[1], num: n, k: r[3] };
-  }
-  function fmt(d) { if (!d) return ''; var p = d.slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
-  function find(raw) {
-    var p = norm(raw); if (!p || !data) return null;
-    var pre = 'CAM-' + p.sec + '-' + p.num + '-';
-    for (var c in data.items) if (c.indexOf(pre) === 0 && (p.k == null || c === pre + p.k)) return { code: c, it: data.items[c] };
-    return null;
-  }
-  function form(v) {
-    return '<form class="find" id="q"><input name="c" value="' + esc(v || '') + '" placeholder="CAM-INF-0001-4" aria-label="Numéro d’inventaire" autocomplete="off" spellcheck="false"><button>Voir</button></form>';
-  }
-  function show() {
-    var raw = decodeURIComponent((location.hash || '').slice(1));
-    if (!data) return;
-    if (!raw) { m.innerHTML = '<div class="card empty"><h1>Fiche d’un bien</h1><p>Scannez le QR code de l’étiquette, ou tapez son numéro.</p><p class="ar-l">امسح رمز QR الموجود على الملصق أو أدخل رقم الجرد.</p></div>' + form(''); wire(); return; }
-    var f = find(raw);
-    if (!f) {
-      m.innerHTML = '<div class="card empty"><h1>Numéro introuvable</h1><p>« ' + esc(raw) + ' » n’est pas dans l’inventaire publié. Vérifiez le numéro sur l’étiquette, ou signalez-la au service de l’inventaire.</p><p class="ar-l">هذا الرقم غير موجود في الجرد المنشور.</p></div>' + form(raw); wire(); return;
-    }
-    var it = f.it, s = SEC[it.s] || ['', it.s, '', '#ccc', '#fff'], st = ST[it.st] || [it.st, '', '#999'], cd = COND[it.e];
-    var parts = f.code.split('-');
-    var where = it.sv ? esc(it.sv) + (it.l ? '<div>' + esc(it.l) + '</div>' : '') + (it.sa ? '<div class="ar-l">' + esc(it.sa) + (it.la ? ' · ' + esc(it.la) : '') + '</div>' : '') : (it.st === 'magasin' ? 'Magasin communal' : '—');
-    var sub = [it.b, it.m].filter(Boolean).join(' · ');
-    var rows = [
-      ['Situation · الوضعية', '<span class="st" style="--s:' + st[2] + '">' + esc(st[0]) + '</span><div class="ar-l">' + esc(st[1]) + '</div>'],
-      ['Service · المصلحة', where],
-      it.c ? ['Catégorie', esc(it.c)] : null,
-      it.n > 1 ? ['Quantité · العدد', 'Lot de ' + it.n + ' pièces'] : null,
-      cd ? ['État · الحالة', esc(cd[0]) + ' · <span dir="rtl">' + esc(cd[1]) + '</span>'] : null,
-      it.y ? ['Entré le · تاريخ الدخول', fmt(it.y)] : null
-    ].filter(Boolean);
-    var gone = it.st === 'perdu' || it.st === 'sorti' || it.st === 'reforme';
-    m.innerHTML = '<article class="card" style="--c:' + s[3] + ';--k:' + s[4] + '"><div class="top"><span class="sec"><i>' + s[0] + '</i>' + esc(s[1]) + '</span>' +
-      '<h1 dir="auto">' + esc(it.d) + '</h1>' + (sub ? '<div class="sub" dir="auto">' + esc(sub) + '</div>' : '') +
-      '<div class="code"><span>' + parts[0] + '-' + parts[1] + '</span><b>' + parts[2] + '</b><span class="k">' + parts[3] + '</span></div></div>' +
-      '<dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>' +
-      (gone ? '<div class="note warn">Ce bien n’est plus en service. Si vous le trouvez, signalez-le au service de l’inventaire de la commune.</div>'
-            : '<div class="note">Propriété de la commune · ne pas retirer l’étiquette.<span dir="rtl" style="margin-inline-start:auto">ملك جماعي · يمنع نزع الملصق</span></div>') +
-      '</article>' + form('');
-    wire();
-  }
-  function wire() {
-    var q = document.getElementById('q'); if (!q) return;
-    q.onsubmit = function (e) { e.preventDefault(); var v = q.c.value.trim(); if (v) location.hash = v.toUpperCase(); };
-  }
-  window.addEventListener('hashchange', show);
-  fetch('data.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    data = d;
-    if (d.commune) document.getElementById('cn').textContent = d.commune;
-    if (d.communeAr) document.getElementById('cna').textContent = d.communeAr;
-    document.getElementById('f').textContent = 'Données publiées le ' + fmt(d.at) + ' · ' + d.count + ' biens';
-    show();
-  }).catch(function () {
-    m.innerHTML = '<div class="card empty"><h1>Inventaire pas encore publié</h1><p>Le service de l’inventaire n’a pas encore mis la page à jour. Réessayez plus tard.</p><p class="ar-l">لم يُنشر الجرد بعد.</p></div>';
-  });
-})();
+  // the page moved; labels printed earlier carry this address with the number after #
+  var c = decodeURIComponent(location.hash.slice(1)).trim();
+  location.replace('https://inventaire.aitmelloul.workers.dev/' + (c ? 'i/' + encodeURIComponent(c) : ''));
 </script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px">
+<p>La page de l'inventaire a déménagé : <a href="https://inventaire.aitmelloul.workers.dev/">inventaire.aitmelloul.workers.dev</a></p>
 </body>
 </html>

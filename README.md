@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.2** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.3** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,24 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.3
+
+- **Bon d'entrée**, laid out like the commune's own slip. It has:
+  - the supplier with its code, and the delivery details (purchase order, delivery note, invoice, payment order, budget line);
+  - the columns Code, Désignation, Quantité, PB (TTC), R%, NET (TTC) and Montant TTC;
+  - Total HT / TVA / TTC and the amount in words ("Arrêté le présent bon à la somme de …").
+  The quantities are always those delivered, even after a lot has been split.
+- **Détail des sorties** replaces the assignment slip. Every exit from the store is one line, with the columns Date, N° sortie, Code, Service bénéficiaire (with its division, bureau and holder), Code art., Désignation, Qté, U, État art., Tarif and Montant TTC, then the total and the amount in words.
+  - One lot sent to several services or divisions prints as one sheet.
+  - In *Imprimés* you can print it for a period, for one article or for all of them.
+- Every slip has a number (year + sequence, e.g. 202500001) and the Exercice (EXE2025). Identical pieces appear as one line, with their range of inventory numbers. Suppliers and services get a code automatically that never changes.
+- **Black and white printing.** The coloured bands are gone from all documents (a thin black rule replaces them). The emblem is larger and shows the crest only, without the Tifinagh text underneath.
+- **The label QR codes now open the commune's own page**, https://inventaire.aitmelloul.workers.dev (a Cloudflare Worker with a D1 database). Scanning a label with any phone shows the item's designation, section, condition, service, division and bureau. It never shows the holder's name, the price or the documents.
+  - Each item has its own address, e.g. `…/i/CAM-INF-0001-4`; a wrong check digit is refused.
+  - The app sends the whole public inventory after each operation (*Paramètres → Page publique des étiquettes*). It needs the synchronisation key once on each computer that publishes.
+  - The old GitHub page forwards to the new one, so labels printed earlier keep working.
+- **New settings:** an optional discount (R%) per line under *Plus de détails*, and the TVA rate (20 % by default) in *Paramètres*.
 
 ## What changed in 1.10.2
 
