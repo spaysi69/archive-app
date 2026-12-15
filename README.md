@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.3** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.4** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.4
+
+- The label and register QR codes now carry the commune's page address by default (`https://inventaire.aitmelloul.workers.dev/i/<number>`), like the pre-printed register and label sheets. A phone camera opens the item's page; the app's own scanner reads them as before.
+  - The choice stays in *Paramètres → Page publique des étiquettes*.
 
 ## What changed in 1.10.3
 
