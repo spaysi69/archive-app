@@ -1,6 +1,8 @@
-# Archive — Commune Ait Melloul
+# SIGRAM — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.6** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.7** (see `VERSION`).
+
+The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
 ## Install
 
@@ -25,6 +27,16 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.7
+
+- **New name: SIGRAM**, Système intégré de gestion des ressources, des archives et du matériel. Window title, sign-in screen, sidebars, installer and shortcuts now say SIGRAM. Documents, accounts, settings and the program folder are unchanged.
+- **One QR code per piece.** A lot of several pieces (for example 6 chairs) now prints one label per piece, *Pièce 01 / 06*, each with its own QR code. Scanning it opens that piece's page: what it is, where it is now, and every transfer it went through, with a button back to all the pieces of the lot.
+- **The register QR code opens the lot page.** It lists every piece of the lot as a tile showing where it is now, marks the pieces that were transferred, and filters them by place. Each tile opens the piece's page.
+- **Choosing pieces when assigning part of a lot**: type which piece numbers go where (e.g. *2-4, 7*). Leave it empty and the first pieces are taken. Lots already split before this version get piece numbers automatically: the lines taken out of a lot hold its first pieces.
+- **The public QR page** now has the official letterhead (Royaume du Maroc, Ministère de l'Intérieur, Préfecture, Commune), like the printed vouchers.
+- **Richer official look**: the commune's green sidebar in the archive and the inventory, the section shields and colour bars back on the cards, icons on the headline figures, and table headers on a green band.
+- **The animated commune emblem is back on the sign-in screen**: it opens on start, light sweeps across it now and then, and it follows the pointer slightly.
 
 ## What changed in 1.10.6
 
