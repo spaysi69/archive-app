@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.9** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.10** (see `VERSION`).
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.10
+
+- **A new computer chooses the commune's archive first, before any login.** On first start SIGRAM no longer opens an empty archive with *admin / admin*: it asks for the shared folder of the main computer (for example `\\POSTE-PRINCIPAL\Archive`, or **Parcourir…**). Once joined, each agent signs in with the account the administrator created, and documents, accounts and inventory are the same on every computer.
+- **The first passwords are only shown on the computer that created the archive**, never on the other computers.
+- **A folder that is not a SIGRAM archive is refused** with a clear message, and an unreachable folder says to check that the main computer is on and its folder shared. "Créer une archive" stays available for the first computer, behind a confirmation.
+- A computer that already made an empty archive by mistake shows the join screen again after this update.
 
 ## What changed in 1.10.9
 
