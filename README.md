@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.8** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.9** (see `VERSION`).
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.9
+
+- **OpenRouter no longer picks a music model.** The list of free models now keeps only models that write text (a music model, *google/lyria-4*, had been chosen and every analysis failed). A saved model that is not a text model is replaced by itself, and a model that refuses the job is skipped for the next one.
+- **OpenRouter reads scans directly too**: free models that can see images read the pages, as Gemini does, so a scan is ready in seconds. When no free model can see images, the app reads the scan with its own OCR and the AI analyses that text.
 
 ## What changed in 1.10.8
 
