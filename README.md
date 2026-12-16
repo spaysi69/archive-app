@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.7** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.8** (see `VERSION`).
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,16 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.8
+
+- **Scans are read much faster and better.** With a Gemini key, the AI now reads the scanned pages themselves instead of the local OCR's guesses: a scan is ready in seconds rather than minutes, and Arabic and poor scans come out far better. The AI's transcription becomes the document's searchable text. The local OCR still runs when there is no key or the AI cannot answer, now on a cleaned image (grey, specks removed, contrast stretched).
+- **No more "AI analysis failed" when a model is busy.** When the chosen Gemini model is overloaded, the app asks the next one, remembers the busy one for ten minutes, and if every model is busy it tries again by itself a little later.
+- **The queue never stays "En attente".** A file left half-read by a restart is taken up again at once, each page has a time limit, and the queue checks itself every 20 seconds.
+- **"Date de réception" instead of "Date du document"**, filled with the day the file was scanned (from the scanner's file), or the day it was added.
+- **Users and permissions** opens again (a white sheet covered the window).
+- **French by default**: a copy left in English switches back to French once; English is still in the language menu.
+- **The desktop and Start menu shortcuts are renamed SIGRAM** by the app itself, also on computers updated from inside the app.
 
 ## What changed in 1.10.7
 
