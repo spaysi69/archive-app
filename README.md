@@ -1,6 +1,6 @@
 # Archive — Commune Ait Melloul
 
-Desktop digital archive for Windows. Current version: **1.10.5** (see `VERSION`).
+Desktop digital archive for Windows. Current version: **1.10.6** (see `VERSION`).
 
 ## Install
 
@@ -25,6 +25,21 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.6
+
+- **A calmer, more official look across the app.** The font is now Public Sans (Noto Sans Arabic for Arabic), with the same figures in every column. The colours are quieter, with the commune green kept for the main actions and the current page. The sign-in screen has a green panel with the emblem. The window buttons work like ordinary Windows buttons. Keyboard-shortcut chips and the second-language titles are gone.
+- **Simpler inventory.** *Imprimés* is now a tab inside *Documents* (Pièces établies · Imprimés et états). The document types are picked from one list, not a row of chips. The four-step strip on *Entrées* and the yearly-acquisitions card on the dashboard are gone.
+- **The year is on the labels.** Each label shows the year the item entered the register, in a small black box next to the number. Item numbers do not change.
+- **Numbers that contain a year start again on 1 January.** When the last archive number is, for example, 2026/214, the first one suggested in 2027 is 2027/001. Slip numbers (BR-2027-0001, 202700001) already did this.
+- **The QR page works like a register.**
+  - A label QR code opens the item's record. It shows where the item is now and its condition first, then its identity, the delivery it came from, the lot it was taken from (or the pieces taken from it), and a dated history: entry, assignment, move, repair, check.
+  - The bon d'entrée carries a second QR code that opens the delivery's page. It lists what was received, where each item is now (click a place to filter), and what happened to them since.
+  - The pages still never show names, prices, suppliers or notes.
+- **Fixes.**
+  - *Feuilles de comptage pré-remplies* works again: it makes one sheet per service. If no item has been assigned yet, it says so.
+  - In Arabic, the window buttons no longer sit on top of the sidebar title, and they show in white over the green sign-in panel.
+  - *Entrées* no longer shows "OP OP 1402".
 
 ## What changed in 1.10.5
 
