@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.17** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.18** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,18 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.18
+
+- Cachets: the N° of the avis is typed as figures then letters (28 2025 SSP CAM); the slashes come by themselves and the blanks still to fill show faintly. The number and the year take only figures, the two groups after them only letters.
+- « certifie que » is chosen from a list, like the chef: the six texts of the commune's Word file are already in it, and each one can be edited, added or deleted. Choosing a text also puts its chef and its ARTICLE.BUD.N° on the stamp. The N° box appears for texts that end with N° (INSERTION AVIS AO N°).
+- Amounts in words are written with their hyphens (dix-neuf, quatre-vingt-dix-huit, vingt-cinq), and « Un million de dirhams ».
+- The sheet panel (scan, ink, printer adjustment) is gone: with no stamp selected, the page takes the room.
+- A model editor (administrator): each line of a stamp is either fixed (a title, a sentence, a label with a fixed value or blanks) or a box filled in each time (free text, figures only, a date, an amount written in words, a number like 28/2025/SSP/CAM, the chef from the list, a « certifie que » text from the list). The stamp is drawn live as it will print. « Nouveau modèle de cachet » opens it, and the pencil on a selected stamp edits its model, the commune's two included.
+- ARTICLE.BUD.N° takes only figures.
+- Copies start at 5.
+- The parts of a « certifie que » text that change are boxes: [date], [année], [N°], [nombre], [texte]. The six texts of the Word file have them already (« du [date] au [date] », « AU TITRE DE L’ANNEE [année] », « exercice [année] », « AO N° [N°] »); the boxes show under the text, named Du, Au, Année, N°, and a year starts at the current one.
+- Each model card has a pencil (edit) and, for the models you added, a bin (delete), for the administrator.
 
 ## What changed in 1.10.17
 
