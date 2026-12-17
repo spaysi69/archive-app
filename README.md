@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.10** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.11** (see `VERSION`).
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,21 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.11
+
+- **Each computer keeps its own documents.** What an agent scans or adds stays in the archive on their own computer (Documents\SIGRAM on a computer that joined). The shared folder of the main computer now only holds the accounts, the inventory and the mailbox of shared documents. The main computer keeps its documents where they already were.
+- **Sharing a document sends a copy to the person.** When a document is shared, a copy travels through the shared folder and arrives in the recipient's own archive the next time they are signed in, with its title, summary, text and note ("Karim vous a partagé le N° 0001"). The copy then leaves the shared folder.
+- **The AI reads faster.** Gemini's long "thinking" is turned down for this simple job, the page images are lighter, and up to three files are read at the same time.
+- **OpenRouter keeps nothing.** Every request now asks OpenRouter for providers with zero data retention that never collect data, the fastest of them first, with no long reasoning before the answer. The fast free models are tried first. If no free model can guarantee that, nothing is handed to a provider: the document is read on the computer and a clear message says why.
+- **Quantities:** typing 100 no longer turns into 010, and a line can hold up to 100 000 pieces instead of 500 (up to 2 000 with one number and one label each). On the QR page, a large lot shows its pieces 200 at a time.
+- **Bon d'entrée and Détail de sortie, redrawn for black-and-white printing:** ink and light greys only, a clear title block with the number, the amount in words in French and in Arabic, one signature box for the store keeper, and a line that says where the slip's QR code leads so it can be checked without a phone. Each still fits on one page.
+- **Bon d'entrée:** the QR code now sits in the box with the slip's number and date, labelled "Vérifier en ligne".
+- **Détail de sortie:** a slip for one exit now has its own QR code. It opens a public page that shows the service the biens went to, each bien and where it is today (never a holder's name or a price). A listing over a period has no QR code, since it is a report rather than a single act.
+- **New accounts can add and scan documents** by default (the administrator can still turn it off per account).
+- **Register pages printed from the app:** the page's QR code now opens a public page with the seven lines of that page, what each holds today and where it is, with links to each bien and to the previous and next page. The register's look is unchanged.
+- **Lock screen:** one Enter now unlocks (the inventory desk could stack a second lock screen under the first). The lock screen has a cleaner card with the commune's band.
+- **Sign-in screen:** a name remembered on this computer can be removed with its ×. The join screen fits the window without scrolling and has no "Annuler" button.
 
 ## What changed in 1.10.10
 
