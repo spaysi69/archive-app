@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.15** (see `VERSION`).
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.16** (see `VERSION`).
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,16 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.16
+
+- New **Cachets** screen (stamps such as "Service fait, 1ère partie" and "Arrêté par l'ordonnateur"), replacing the Word file: a white A4 page where each stamp is placed by a click (it goes to a free space) or dragged, and filled in a side panel, never inside the stamp.
+  - Separate fields for the budget article, the certifying head (from a shared list that can be edited), the object and its reference number, and the date; optional lines can be switched off.
+  - The amount is typed in figures and written out in words automatically, as on the commune's stamps.
+  - Stamps never overlap: one dropped on another moves to the nearest free space.
+  - A scanned invoice can sit behind the page as a guide (never printed on the paper); new stamps go to its blank areas.
+  - Filling from a bon d'entrée, number of copies, PDF, a history of printed sheets, and a printer adjustment with a test page.
+- The administrator gives Cachets to each account under Users and rights → Functions; only the administrator changes the stamp models.
 
 ## What changed in 1.10.15
 
