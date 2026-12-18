@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.18** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.19** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.19
+
+- « Rechercher une mise à jour » sees a new version the minute it is published: the app asks GitHub for the latest commit and reads the version from it, instead of an address GitHub keeps in its cache for up to 5 minutes.
+
+- Cachets: in « Honoraires du Maitre … » and « Honoraire en faveur du Maitre … », the name is a box that starts with Ali Bellouch / Aboulhokouk Mahmoud and can be changed (in the list: [nom=…]).
+- The N° of an avis starts empty. A group of two letters ends with / or a space (20/2025/SN/…), and the usual last group (CAM, or the one used last) shows faintly and is added when leaving the box.
 
 ## What changed in 1.10.18
 
