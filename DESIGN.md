@@ -11,7 +11,7 @@ Read this before changing a screen. If a change needs a rule broken, change the 
 | Colours, corners, shadow, widths, durations | the tokens at the top of `src/renderer/styles.css` |
 | The design of every part: frame, sidebar, buttons, fields, tables, dialogs | `src/renderer/gov.css`, in numbered sections |
 | The pictograms and the larger drawings | `src/renderer/icons.js` |
-| The lattice, the river edge, the Arabic title font | `src/renderer/assets/zellige*.svg`, `bank*.svg`, `fonts/` |
+| The lattice, the sign-in edge, the Arabic title font | `src/renderer/assets/zellige*.svg`, `bank-v.svg`, `fonts/` |
 | What belongs to one module only | `inv/inv.css`, `stamp/stamp.css`, `copy/copy.css` |
 | Words, in three languages | `src/renderer/i18n.js`, and `L(fr, ar)` in the inventory |
 
@@ -26,8 +26,8 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 | The drawing itself: a dark outline, straight cuts, one flat colour inside | Every pictogram. 24 grid, outline 2, square ends, sharp corners; `i-b` is the part that takes the flat colour (`--i2`). No other icon set, no emoji. |
 | The shield: white crossroads on green, a charge in each field | The lattice behind the green frame (sidebar, page heads), clearer on the sign-in and lock screens, pale as the desk under a sheet of paper. |
 | The shape of the shield | The four sections of the inventory, 01 to 04. Nothing else is a shield, except protection. |
-| The river: two zigzag banks | The edge where the green field meets the page. Only there. |
-| The ribbon, yellow over blue | The current place in the sidebar, and the motto on the sign-in screen. |
+| The river: two zigzag banks | The edge of the green on the sign-in screen. Only there: page heads end in a straight line. |
+| The ribbon, yellow over blue | The current place in the sidebar. |
 | The crown, the book, the cog, the star, the garland | Home, the archives, the machines, what is followed, "nothing left to do". |
 | Green, blue, yellow, red (`--em-*`) | The flat colour inside a pictogram or a drawing: kinds of document, sections, headline figures. Never text, never a background. |
 | The hand of the commune's name in Arabic | Alexandria, for Arabic titles only. |
