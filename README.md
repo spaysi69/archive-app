@@ -47,6 +47,11 @@ A redesign of every screen, on the model of the State's own digital services, an
 - **Keyboard and screen readers.** Everything is reachable with the keyboard, Escape closes one thing at a time, and all text has enough contrast.
 - **Removed:** the moving register behind the sign-in emblem (the emblem still opens), the key names printed on buttons, the progress rings.
 
+## What changed in 1.10.25
+
+- Organigramme: the Présidence and the Direction des services now match the commune's chart. Added the Bureau de l'audit interne (مكتب الافتحاص الداخلي), the Bureau d'ordre, de l'accueil et de l'orientation (مكتب الضبط والاستقبال والإرشاد) and the Bureau du guichet unique des autorisations (مكتب الشباك الوحيد للإذن والترخيص). An archive already in use gets them when it opens; nothing is removed or moved.
+- Inventaire → Paramètres → **Reprise du registre papier**: imports a register that was already filled by hand, from a reprise file. Each line keeps the number printed on its register page, its price, date and O.P, and then appears on the QR code pages. Nothing is imported if a number is already used.
+
 ## What changed in 1.10.24
 
 - Matériel et engins roulants: the register now has the columns of the commune's vehicle page: Immatriculation, Marque et Type, Puissance fiscale, Date de mise en circulation, Usage et affectation, Paiement (O.P and date), Prix d'achat, Provenance, Observations. The N° d'inventaire with its QR code stays as the first column.
