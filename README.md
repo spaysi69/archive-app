@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.24** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.11.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,22 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.11.0
+
+A redesign of every screen, on the model of the State's own digital services, and shorter ways to do the daily work. Documents, numbers, accounts and settings are untouched.
+
+- **A home page.** *Accueil* opens first: search, what is waiting for you (documents to file, documents shared with you, a default password, a missing backup), the last documents filed, and the register in figures with the next number.
+- **One frame everywhere.** Kingdom, Ministry, Prefecture and Commune run along the top of every screen. The sidebar is shorter: the types and the years are now filters above the list, and "Récents" is replaced by the home page.
+- **Filing a document.** The type is chosen in the same form as the title and the date, and the position in the pile is shown ("1 sur 4").
+- **The document sheet.** Ouvrir, Aperçu and Partager are written out; the rare actions are in the "…" menu. The type can be corrected in place like the title. The archive number is changed in its own small window, which refuses a number already taken.
+- **Search.** Documents that match equally well now come newest first.
+- **Settings** show one section at a time.
+- **Inventory.** Services are one table instead of a page of cards. The annual count shows its four figures on one line and the progress of each service. A new entry says what is missing in the form and puts the cursor there.
+- **Messages.** An error is red and stays 8 seconds; every notice can be closed. A question is the title of its window, and what will happen is written under it.
+- **Small windows and Arabic.** Every screen was gone through from 1040 × 640 to 1920 × 1080, in both directions of writing. On the Arabic sign-in screen the name no longer reads "MARGIS".
+- **Keyboard and screen readers.** Everything is reachable with the keyboard, Escape closes one thing at a time, and all text has enough contrast.
+- **Removed:** the moving register behind the sign-in emblem (the emblem still opens), the key names printed on buttons, the progress rings, the decorative lines and tiles.
 
 ## What changed in 1.10.24
 
@@ -298,3 +314,5 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 ## Files
 
 The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
+
+`updates/` holds the app itself, one compressed file per source file. `node tools/app.mjs unpack <folder>` turns it into a normal folder to work in, `pack` turns the folder back into a release, and `check` verifies the one that is here. `DESIGN.md` gives the rules for the screens, `CLAUDE.md` the way of working.
