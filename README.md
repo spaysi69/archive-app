@@ -32,6 +32,9 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
 
 A redesign of every screen, on the model of the State's own digital services, and shorter ways to do the daily work. Documents, numbers, accounts and settings are untouched.
 
+- **The commune's emblem, everywhere.** The whole app is now drawn from it. Every pictogram is new, with the emblem's dark outline and flat colours. Its shield makes the pattern of the green frame, its river the edge between the green and the page, its yellow and blue ribbon marks where you are. The sign-in screen carries the commune's name in Arabic, Tifinagh and French, and its motto.
+- **A pictogram for each kind of document.** Letter, decision, agreement, invoice, minutes… each has its own shape and colour in the lists, the filters and the document itself, so a page can be read at a glance. The papers of the inventory have theirs too.
+- **The four sections** keep their colours and numbers; their shield now has the shape of the emblem's, on screen and on the printed labels and registers. Labels already printed stay valid.
 - **A home page.** *Accueil* opens first: search, what is waiting for you (documents to file, documents shared with you, a default password, a missing backup), the last documents filed, and the register in figures with the next number.
 - **One frame everywhere.** Kingdom, Ministry, Prefecture and Commune run along the top of every screen. The sidebar is shorter: the types and the years are now filters above the list, and "Récents" is replaced by the home page.
 - **Filing a document.** The type is chosen in the same form as the title and the date, and the position in the pile is shown ("1 sur 4").
@@ -42,7 +45,7 @@ A redesign of every screen, on the model of the State's own digital services, an
 - **Messages.** An error is red and stays 8 seconds; every notice can be closed. A question is the title of its window, and what will happen is written under it.
 - **Small windows and Arabic.** Every screen was gone through from 1040 × 640 to 1920 × 1080, in both directions of writing. On the Arabic sign-in screen the name no longer reads "MARGIS".
 - **Keyboard and screen readers.** Everything is reachable with the keyboard, Escape closes one thing at a time, and all text has enough contrast.
-- **Removed:** the moving register behind the sign-in emblem (the emblem still opens), the key names printed on buttons, the progress rings, the decorative lines and tiles.
+- **Removed:** the moving register behind the sign-in emblem (the emblem still opens), the key names printed on buttons, the progress rings.
 
 ## What changed in 1.10.24
 

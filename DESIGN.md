@@ -1,6 +1,6 @@
 # How SIGRAM looks, and why
 
-SIGRAM is a working tool of a public administration. It is used all day by people who file, search, print and count. It should look like the State's own software: calm, exact, the same on every screen. The references are the French State's design system (DSFR) and GOV.UK, read in their source, not imitated from memory.
+SIGRAM is a working tool of a public administration. It is used all day by people who file, search, print and count. It should look like the State's own software: calm, exact, the same on every screen. Its layout follows the French State's design system (DSFR) and GOV.UK, read in their source, not imitated from memory. Its face is the commune's: everything drawn comes from the emblem of Ait Melloul, and from nothing else.
 
 Read this before changing a screen. If a change needs a rule broken, change the rule here first.
 
@@ -10,14 +10,35 @@ Read this before changing a screen. If a change needs a rule broken, change the 
 |---|---|
 | Colours, corners, shadow, widths, durations | the tokens at the top of `src/renderer/styles.css` |
 | The design of every part: frame, sidebar, buttons, fields, tables, dialogs | `src/renderer/gov.css`, in numbered sections |
+| The pictograms and the larger drawings | `src/renderer/icons.js` |
+| The lattice, the river edge, the Arabic title font | `src/renderer/assets/zellige*.svg`, `bank*.svg`, `fonts/` |
 | What belongs to one module only | `inv/inv.css`, `stamp/stamp.css`, `copy/copy.css` |
 | Words, in three languages | `src/renderer/i18n.js`, and `L(fr, ar)` in the inventory |
 
 `gov.css` is the only place that decides how a button, a table or a field looks. A module may place them, never restyle them.
 
+## The emblem, part by part
+
+Each part has one place in the app and one meaning. A new drawing starts from this table; what is not in it is not used.
+
+| In the emblem | In the app |
+|---|---|
+| The drawing itself: a dark outline, straight cuts, one flat colour inside | Every pictogram. 24 grid, outline 2, square ends, sharp corners; `i-b` is the part that takes the flat colour (`--i2`). No other icon set, no emoji. |
+| The shield: white crossroads on green, a charge in each field | The lattice behind the green frame (sidebar, page heads), clearer on the sign-in and lock screens, pale as the desk under a sheet of paper. |
+| The shape of the shield | The four sections of the inventory, 01 to 04. Nothing else is a shield, except protection. |
+| The river: two zigzag banks | The edge where the green field meets the page. Only there. |
+| The ribbon, yellow over blue | The current place in the sidebar, and the motto on the sign-in screen. |
+| The crown, the book, the cog, the star, the garland | Home, the archives, the machines, what is followed, "nothing left to do". |
+| Green, blue, yellow, red (`--em-*`) | The flat colour inside a pictogram or a drawing: kinds of document, sections, headline figures. Never text, never a background. |
+| The hand of the commune's name in Arabic | Alexandria, for Arabic titles only. |
+
 ## The rules
 
-**Colour.** White page, black text, one green (`--accent`). Green marks the main action, the current place and the rule under a table's head, nothing else. Gold is for something waiting, red for something wrong or destroyed. The four section colours (01 to 04) appear only as a small bar, square or shield, because staff know the sections by them. A state is never said by colour alone: there is always a word.
+**Colour.** White page, black text, one green (`--accent`). Green is the frame around the page, the main action, the chosen line and the rule under a table's head. Gold is for something waiting and for the search button on the green field; red for something wrong or destroyed. The four section colours (01 to 04) appear only as a small bar or shield, because staff know the sections by them. A state is never said by colour alone: there is always a word.
+
+**The green field.** Every page opens with the same green band, 80 px high (64 in a low window), level with the sidebar's head: pictogram of the place, title, one line under it, the actions at the end. On it the main button is white, the others a white line, a search field white.
+
+**Pictograms.** 16 px in a button, 18 to 20 in a list or a menu, 24 in a dialog's title, 36 in a page head. One beside a word, never instead of it, except for close, more, print and search. The colour of a kind of document is the same everywhere (`HUE` in `icons.js`).
 
 **Type.** Public Sans, Noto Sans Arabic in Arabic. Five sizes: 13 for secondary text, 14 for everything, 16 for a section, 18 for a dialog, 28 for a page or a headline figure (22 when the window is small). 12 only in the bar at the top and the small labels of the sidebar. Figures line up (`.num`). Only the first word of a title takes a capital, never the whole title.
 
@@ -31,7 +52,7 @@ Read this before changing a screen. If a change needs a rule broken, change the 
 
 ## Not here
 
-Gradients, glows, glass, big rounded corners, an icon in a coloured tile, coloured pills, cards inside cards, a card around a single figure, decoration drawn behind text, key names printed on buttons, a title repeated in a second language, an explanation under something already clear.
+Gradients, glows, glass, big rounded corners, an icon in a coloured tile, coloured pills, cards inside cards, a card around a single figure, a picture behind running text (the lattice stays in the frame, two tones apart at most), a second pattern, key names printed on buttons, a title repeated in a second language, an explanation under something already clear.
 
 ## Words
 
@@ -47,4 +68,4 @@ Gradients, glows, glass, big rounded corners, an icon in a coloured tile, colour
 2. Beside the reference, name the five worst things. Fix them. Again.
 3. For each element ask what it tells the reader. If nothing, take it out.
 4. Go through it with the keyboard only: everything can be reached, focus is visible, Escape closes one thing at a time, and focus returns to where it was.
-5. Run axe-core (WCAG 2 A and AA) on it: no findings. Nothing scrolls sideways, nothing is cut without "…".
+5. Run axe-core (WCAG 2 A and AA) on it: no findings. It cannot read text over a pattern: replace the lattice by its lightest colour first. Nothing scrolls sideways, nothing is cut without "…".
