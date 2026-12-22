@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.11.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.11.2** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.11.2
+
+- The bon d'entrée is now called **Bordereau de réception** (بيان الاستلام) and the détail des sorties **Bordereau de remise** (بيان التسليم), on the documents and in the app. Numbers and QR codes are unchanged.
+- Every inventory document (transfer, réintégration, repair, loss, réforme, PV, fiches, situation du patrimoine…) now has the same layout as the two bordereaux: the exercice line, an "Objet" box, the black title block with its number and date, and ruled tables.
+- The "Nom, date et signature" boxes are gone. A document that needs it keeps one cachet box: the store keeper's on store documents, the inventory manager's on the others; working sheets (feuille de comptage, fiche du bien, carnet de bord, journal) have none. The model arrêté keeps the Président's signature.
+- The "Vérifier en ligne" caption beside the QR code is removed; the QR code stays.
 
 ## What changed in 1.11.1
 
