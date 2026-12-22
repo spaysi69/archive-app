@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.24** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.10.25** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.10.25
+
+- Organigramme: the Présidence and the Direction des services now match the commune's chart. Added the Bureau de l'audit interne (مكتب الافتحاص الداخلي), the Bureau d'ordre, de l'accueil et de l'orientation (مكتب الضبط والاستقبال والإرشاد) and the Bureau du guichet unique des autorisations (مكتب الشباك الوحيد للإذن والترخيص). An archive already in use gets them when it opens; nothing is removed or moved.
+- Inventaire → Paramètres → **Reprise du registre papier**: imports a register that was already filled by hand, from a reprise file. Each line keeps the number printed on its register page, its price, date and O.P, and then appears on the QR code pages. Nothing is imported if a number is already used.
 
 ## What changed in 1.10.24
 
