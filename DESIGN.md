@@ -23,10 +23,10 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 
 | In the emblem | In the app |
 |---|---|
-| The drawing itself: a dark outline, straight cuts, one flat colour inside | Every pictogram. 24 grid, outline 2, square ends, sharp corners; `i-b` is the part that takes the flat colour (`--i2`). No other icon set, no emoji. |
+| The drawing itself: a dark outline, one flat colour inside | Every pictogram. 24 grid, outline 2, round ends and joins; `i-b` is the part that takes the flat colour (`--i2`). No other icon set, no emoji. |
 | The shield: white crossroads on green, a charge in each field | The lattice behind the green frame (sidebar, page heads), clearer on the sign-in and lock screens, pale as the desk under a sheet of paper. |
 | The shape of the shield | The four sections of the inventory, 01 to 04. Nothing else is a shield, except protection. |
-| The river: two zigzag banks | The edge of the green on the sign-in screen. Only there: page heads end in a straight line. |
+| The river | The wave that ends the green on the sign-in screen. Only there: page heads end in a straight line. |
 | The ribbon, yellow over blue | The current place in the sidebar. |
 | The crown, the book, the cog, the star, the garland | Home, the archives, the machines, what is followed, "nothing left to do". |
 | Green, blue, yellow, red (`--em-*`) | The flat colour inside a pictogram or a drawing: kinds of document, sections, headline figures. Never text, never a background. |
@@ -44,7 +44,7 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 
 **Space.** Multiples of 4. Lines separate things; boxes do not. A box is for something that can be picked up: a dialog, a menu, a stamp.
 
-**Corners and shadow.** 2 px everywhere. Only people (initials) and the emblem are round. Shadow only under menus, dialogs and notices.
+**Corners and shadow.** 6 px on controls, fields and boxes, 10 px on windows. Only people (initials) and the emblem are round. Shadow only under menus, dialogs and notices.
 
 **One main action per page.** One filled green button. The others are outlined; the rarest go in the "…" menu.
 
@@ -68,4 +68,5 @@ Gradients, glows, glass, big rounded corners, an icon in a coloured tile, colour
 2. Beside the reference, name the five worst things. Fix them. Again.
 3. For each element ask what it tells the reader. If nothing, take it out.
 4. Go through it with the keyboard only: everything can be reached, focus is visible, Escape closes one thing at a time, and focus returns to where it was.
-5. Run axe-core (WCAG 2 A and AA) on it: no findings. It cannot read text over a pattern: replace the lattice by its lightest colour first. Nothing scrolls sideways, nothing is cut without "…".
+5. Open every menu and window on it, with each account: a missing import only shows when it is clicked.
+6. Run axe-core (WCAG 2 A and AA) on it: no findings. It cannot read text over a pattern: replace the lattice by its lightest colour first. Nothing scrolls sideways, nothing is cut without "…".
