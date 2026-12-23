@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.12.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,17 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.13.0
+
+- Cachets has a second way of working, **Série de documents**, beside **Une feuille**:
+  1. Choose the stamps (for example Service fait and Arrêté) and the "certifie que" text, which brings its chef and its article; the date is today's. Save it as a **préréglage** to pick it again next time.
+  2. Set the place of the stamps once, on the back of the sheet: the same place for every document, kept with the préréglage.
+  3. Drop the scans of the documents, several at a time (PDF or images). What changes from one document to the next is read on each: the amount to pay (written in words), the number of the avis or marché. Everything can be corrected; an empty field shows in yellow.
+  4. Each document is printed 3 times unless you change it, then **Imprimer** sends one job: turn the stack over in the tray, in the order of the list, and the stamps print on the back. Each document is kept in the history.
+- The values are read by the AI set up in the settings when there is a key, otherwise on the computer itself.
+- The single sheet now starts at 3 copies.
+- Scans from the copier saved as "compact" PDFs (a grey picture of the page with the text in a black-and-white layer) came out with no text: the text layer was not drawn. It is now, which also makes the archive's reading of these scans much better.
 
 ## What changed in 1.12.1
 
