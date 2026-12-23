@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.12.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.12.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,14 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.12.1
+
+- Larger labels, 100 × 50 mm: the QR code is 33 mm, the number 27 pt, and no text is under 7.5 pt. The QR codes open the same pages as before.
+- "Imprimer des étiquettes" asks for the printer, and each computer remembers the answer:
+  - **Zebra, rouleau 100 × 50 mm** (ZD421 or ZT411): one label a page, in black only. The emblem is a line drawing that prints cleanly at 203 dpi, there is no colour bar, and the section shows by its number in a shield and its icon.
+  - **Planche A4 de 10, 105 × 57 mm**, for a colour printer: the colours of the register and corner marks for cutting. A sheet already started can skip the places used.
+- Print at 100 % (actual size), never "fit to page".
 
 ## What changed in 1.12.0
 
