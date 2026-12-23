@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.11.7** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.12.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,17 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.12.0
+
+- The page behind the QR codes keeps up with the app at a fraction of the cost. Each line now goes with a fingerprint, and the page rewrites only the lines that changed: about one row per change, where it used to rewrite about 1,800. On the free plan (100,000 rows written a day), a day of scanning would have used up the allowance and the page would have stopped following the app until the next day. A computer still on an older version keeps working: the page then rewrites everything, as before. The page's new version is put online separately.
+- The biens taken over from the paper register without their service are no longer counted as stock in the store. They show "Service à préciser" in the list, the detail, the dashboard and on the page behind the QR codes, with a filter of their own. "Préciser le service" gives them their service, or puts them in the store after all, with no bordereau. The annual count does it too when such a bien is scanned in an office, and undoing the scan undoes it.
+- The store counts a bien's days from the day it came into the store, not from its purchase.
+- Entrées: the deliveries received at the store and the bordereaux taken over from the paper register are two lists. The page titles give counts: bordereaux, lines and amount; pièces and the date of the last one; réformes by stage.
+- The dashboard says whether the page behind the QR codes is up to date, with "Réessayer" when it is not.
+- Biens: a long designation takes two lines (all of it on hover and in the detail), the filters show their whole choice, and "Reste à faire" says in words what is left (étiquette, registre) instead of two icons.
+- Sign-in: on a short window, the archive folder line no longer covers the button.
+- Archives: an empty "À classer" uses the whole page. The search palette shows where the words were found in a document's text, and the lists no longer repeat a title on the line under it.
 
 ## What changed in 1.11.7
 
