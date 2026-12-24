@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.2** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,15 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.13.2
+
+- In Services, every bureau of the organigramme opens the list of its biens. The list of biens has a "Bureau" filter beside the service.
+- A bien affected to a service without its bureau is no longer something to fix: it counts in its service, and the reminder is gone from the tableau de bord.
+- Above the organigramme, two buttons open the lines taken over from the paper register without a service:
+  - **Bureau non précisé**: the lines the register gives to "Divers services de la commune";
+  - **Non affecté**: the lines with no service in the register.
+  Both are also in the "Situation" filter of the list.
 
 ## What changed in 1.13.1
 
