@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.2** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.3** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.13.3
+
+- Each division of the organigramme shows the total of its services.
+- The list of biens has an "Effacer les filtres" button, and "Biens" in the side bar, or "Tous les biens", always opens the whole list.
+- The lines taken over from the register without a service have two different tags: **Bureau non précisé** (divers services de la commune) and **Non affecté**.
+- A third button above the organigramme, **Pièces à retrouver**: the lots of which the paper register places only some pieces (the counts it gives come to less than the lot, or it says pieces are missing). The bien's page says how many pieces are unaccounted for.
 
 ## What changed in 1.13.2
 
