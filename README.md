@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.5** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.6** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.13.6
+
+- Cachets, série de documents: a stamp dragged on the back of the sheet lines up by itself with the margins and the middle of the page and with the edges and middle of the other stamp. A purple line shows what it is lined up with; Alt held places it freely.
+- The guide lines of the one-sheet page are purple too.
 
 ## What changed in 1.13.5
 
