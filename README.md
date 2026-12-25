@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.9** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.10** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,11 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.13.10
+
+- "Déclarer au magasin" replaces "Vu à l'inventaire": in every list and on a bien's page, biens found to be in the store after all (affecté, en réparation, à réformer, perdu, or taken over from the register without a service) become « Au magasin », their service removed. No bordereau; the history keeps what they were ("Avant : Affecté · Présidence du Conseil"), and « Annuler » puts them back.
+- Cachets series: the whole reference is kept (01/2025//SP/CAM: a double slash, a space, and 5P read back as SP); the date de parution is taken from the order's line (C-…/25 · 04/12/2025), so a scan that loses the « PARUTION » header no longer gives the invoice's own date; a total read without its comma is checked against Total HT + TVA.
 
 ## What changed in 1.13.9
 
