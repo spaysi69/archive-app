@@ -53,3 +53,11 @@ button:active, .big:active { background: var(--press); } .big.go:active { filter
 @media (orientation: landscape) and (max-height: 520px) { #app { display: grid; grid-template: var(--head) 1fr / 1fr 340px; } .bar { grid-column: 1 / 3; } .pole { grid-area: 2 / 2; overflow: auto; border-radius: 0; } #map { grid-area: 2 / 1; margin: 0; } .side { grid-area: 2 / 1; align-self: end; justify-self: end; } }
 @media (prefers-reduced-motion: reduce) { .mail.busy .i { animation: none; } }
 a.big { text-decoration: none; } a.big:not(.go) { color: inherit; }
+/* telephones whose web engine is from before 2021 know neither "inset" nor "gap" between flex items */
+@supports not (inset: 0) {
+  #app, .veil, .me .cone, .cross::after { top: 0; right: 0; bottom: 0; left: 0; } .done { right: 0; bottom: 0; left: 0; } .gps::after { top: -6px; right: -6px; bottom: -6px; left: -6px; } #toast { left: 12px; right: 12px; }
+  .gps { left: 12px; } .shut { right: 8px; } [dir=rtl] .gps { left: auto; right: 12px; } [dir=rtl] .shut { right: auto; left: 8px; }
+  .mail, .side, .pole .t, .far, .st, .big, .mid, .two, .tick, .row, #toast, .hello { gap: 0; }
+  .mail .i, .far i, .mid .i { margin-inline-end: 7px; } .big .i { margin-inline-end: 10px; } .pole .t > * + * { margin-inline-start: 4px; } .st > * + *, .tick > * + *, .two > * + *, #toast > * + * { margin-inline-start: 10px; } .row > * + * { margin-inline-start: 14px; }
+  .side > * + * { margin-top: 10px; } .hello > * + * { margin-top: 12px; } .hello .note { margin: 20px 0 8px; }
+}

@@ -39,13 +39,12 @@ const go = (...a) => adb('shell', 'am', 'start', '-n', APP + '/.Main', ...a);
   // the first opening with no network at all: the copy inside the application
   sh('cmd connectivity airplane-mode enable'); sh('svc wifi disable'); sh('svc data disable'); await W(3000); go(); let ev = await page();
   T('opens without network, from the copy inside', await until(ev, "/SIGRAM/.test(document.body.textContent)", 20)); shot('1-offline');
-  sh('am force-stop ' + APP); sh('pm clear ' + APP); sh('cmd connectivity airplane-mode disable'); sh('svc wifi enable'); sh('svc data enable');
-  for (let i = 0; i < 30 && !/bytes from/.test(sh('ping -c1 -W2 spaysi69.github.io')) && !/VALIDATED/.test(sh('dumpsys connectivity | grep -m1 VALIDATED')); i++) await W(1000);
+  sh('am force-stop ' + APP); sh('pm clear ' + APP);   // still without network: what is tried is the copy of this commit, not the page that is live today
 
   // opened by the phone's page, with the code of SIGRAM
   for (const p of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'CAMERA']) sh(`pm grant ${APP} android.permission.${p}`);
   adb('emu', 'geo', 'fix', '10.00002', '10.00061');
-  go(); ev = await page(); T('says it is the application', await ev("/ SigramTerrain\\//.test(navigator.userAgent)")); T('does not offer to install itself', !await ev("!!document.querySelector('a[href$=\".apk\"]')")); shot('2-welcome');
+  go(); ev = await page(); T('says it is the application', await ev("/ SigramTerrain\\//.test(navigator.userAgent)")); T('does not offer to install itself', !await ev("!!document.querySelector('a[href$=\".apk\"]')")); await W(1500); shot('2-welcome');
   await ev("document.querySelector('[data-h=scan]').click()"); T('the camera shows in the page', await until(ev, "(document.querySelector('video')||{}).videoWidth>0")); shot('3-scan');
   sh('input keyevent 4'); await W(1500); T('back closes the camera, not the application', !await ev("!!document.querySelector('.veil')") && top() === APP);
   adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-c', 'android.intent.category.BROWSABLE', '-d', `'sigram-terrain://lier?c=${code}'`); await W(4000); ev = await page();
@@ -54,6 +53,7 @@ const go = (...a) => adb('shell', 'am', 'start', '-n', APP + '/.Main', ...a);
   T('the map is there', await until(ev, "!!document.querySelector('#pole')", 25));
   for (let i = 0; i < 6; i++) { adb('emu', 'geo', 'fix', '10.00002', (10.00061 + i * 1e-6).toFixed(6)); await W(1000); }
   T('the GPS brings the nearest pole', await until(ev, "/EP-01-003/.test((document.querySelector('#pole h2')||{}).textContent)", 30)); console.log('     ', await ev("document.querySelector('.gps').textContent+' | '+(document.querySelector('.far')||{}).textContent")); await W(1500); shot('5-pole');
+  T('the map fills the screen', await ev("document.querySelector('#map').clientHeight>innerHeight*.4 && document.querySelector('.gps').getBoundingClientRect().left>=0"));
   T('fits the screen', await ev("document.documentElement.scrollWidth<=innerWidth && document.querySelector('[data-b=ok]').getBoundingClientRect().bottom<=innerHeight"));
   await ev("document.querySelector('[data-b=ok]').click()"); await W(1200); T('answered, on to the next', await ev("!/EP-01-003/.test(document.querySelector('#pole h2').textContent)"));
   // a photo with the telephone's own camera
@@ -69,6 +69,8 @@ const go = (...a) => adb('shell', 'am', 'start', '-n', APP + '/.Main', ...a);
   const f = sh(`run-as ${APP} ls 2>/dev/null; su 0 sh -c 'cat /data/data/${APP}/cache/lent/terrain-*.txt'`), txt = /SIGRAM-TERRAIN [0-9a-f]{12}\s+[\w+/=\s-]+/.exec(f);
   if (txt) { const s = await F.takeFile(Buffer.from(txt[0])); console.log('     ', JSON.stringify(s)); T('SIGRAM reads the file, photo included', s.ok >= 1 && s.no === 0); console.log('     ', (await F.did(me)).list.map(x => [x.t.slice(11, 16), x.phone, x.code, x.a, x.s || ''].join(' ')).join(' | ')); } else T('SIGRAM reads the file', false);
   // closed, no network, opened again
-  sh('am force-stop ' + APP); sh('cmd connectivity airplane-mode enable'); sh('svc wifi disable'); sh('svc data disable'); await W(2000); go(); ev = await page(); T('opened again without network: the map is still there', await until(ev, "!!document.querySelector('#pole')", 25)); shot('9-again');
+  sh('am force-stop ' + APP); sh('cmd connectivity airplane-mode enable'); sh('svc wifi disable'); sh('svc data disable'); await W(2000); go(); ev = await page(); T('opened again without network: the map is still there', await until(ev, "!!document.querySelector('#pole')", 25)); await W(2500); shot('9-again');
+  // and with the network, the page of the commune
+  sh('am force-stop ' + APP); sh('cmd connectivity airplane-mode disable'); sh('svc wifi enable'); sh('svc data enable'); await W(8000); go(); ev = await page(); T('opens with the network too, the work still there', await until(ev, "!!document.querySelector('#pole')", 25));
   const crash = sh(`logcat -d -b crash | grep -c ${APP}`); T('no crash', crash === '0'); if (crash !== '0') console.log(sh('logcat -d -b crash').slice(0, 3000));
 })().catch(e => { bad++; console.log('ERR', e.message); try { shot('error'); console.log(sh('logcat -d -b crash').slice(0, 3000)); } catch { /* nothing more to show */ } }).finally(() => { if (ws) ws.close(); process.exit(bad ? 1 : 0); });
