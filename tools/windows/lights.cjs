@@ -35,6 +35,8 @@ const [, , src, work] = process.argv, R = path.resolve(work), J = JSON.stringify
     await page.evaluate(() => api.lights.op('feed', { from: 'AR-01-01', codes: ['EP-01-020', 'EP-01-021'], exact: true })); T('linked to a cabinet', data().poles.filter(p => p.a === 'AR-01-01').length === 2);
     await page.evaluate(() => api.lights.op('remove', { codes: ['PT-01-01', 'EP-01-030'] })); T('deleted', data().posts.length === 1 && data().poles.length === 30 && data().trash.length === 2);
     await page.evaluate(() => api.lights.op('restore', { codes: ['PT-01-01', 'EP-01-030'] })); T('put back', data().posts.length === 2 && data().poles.length === 31 && !data().trash.length);
+    const edge = await page.evaluate(async () => { const q = (await api.lights.get()).plan.quarters[0]; return (await api.lights.op('setBorder', { n: 1, ring: q.ring.map(p => [p[0], p[1] + (p[1] > 10 ? .002 : 0)]) })).pole; }); T('border stretched', !!data().base && data().quarters[0].ring.some(p => p[1] > 10.006));
+    await page.evaluate(at => api.lights.op('undoBorder', { at }), edge.at); T('border back', data().quarters[0].ring.every(p => p[1] < 10.006));
     for (const [k, f] of [['round', 'tournee.pdf'], ['places', 'endroits.pdf'], ['report', 'rapport.pdf'], ['kml', 'carte.kml']]) { await save(f); await page.evaluate(k => api.lights.paper({ kind: k, q: 1 }), k); T(f, size(f) > 1500); }
     await save('bon.pdf'); await page.evaluate(() => api.lights.order({ codes: ['EP-01-001'], who: 'Équipe Exemple' })); T('bon.pdf', size('bon.pdf') > 1500 && data().poles[0].s === 'repair');
     await save('liste.csv'); await page.evaluate(() => api.lights.csv()); T('liste.csv', size('liste.csv') > 500);

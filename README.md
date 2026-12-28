@@ -45,6 +45,11 @@ All of it is in *Éclairage public*.
 - **Energy on the dashboard**: installed power, estimated use in a year, share of LED, by type of lamp, and the cost once an
   administrator has entered the price of a kWh. It counts only the poles whose power is known.
 - **A clear border around the quarter you choose**, with the rest of the commune darker.
+- **Stretch a border.** An administrator chooses a quarter, then *Modifier la limite*, and pulls a corner or the middle of a
+  side. The quarters next to it follow, and so does the commune's outline when the border goes past it. Nothing changes
+  before *Enregistrer la limite*. Poles that end up in the quarter with another quarter's number can keep it or be
+  renumbered. *Remettre les limites du plan*, in the « … » menu, puts every border back, and a new plan does not undo them.
+- The satellite image comes back properly after an internet cut.
 - **The printed papers look like the *Bordereau de réception*** of the inventory, in French and Arabic: *Situation de
   l'éclairage public*, *Bon d'intervention*, *Fiche de tournée*, *Endroits à confirmer*. The names at the top are those of
   the inventory's settings.
