@@ -44,6 +44,10 @@ All of it is in *Éclairage public*.
 - **Cabinets and transformers have their own lines** beside the map, with a list. A faulty one turns red.
 - **Energy on the dashboard**: installed power, estimated use in a year, share of LED, by type of lamp, and the cost once an
   administrator has entered the price of a kWh. It counts only the poles whose power is known.
+- **A clear border around the quarter you choose**, with the rest of the commune darker.
+- **The printed papers look like the *Bordereau de réception*** of the inventory, in French and Arabic: *Situation de
+  l'éclairage public*, *Bon d'intervention*, *Fiche de tournée*, *Endroits à confirmer*. The names at the top are those of
+  the inventory's settings.
 - The state of a faulty pole shows at the top of its page, and what removes it is kept apart at the bottom.
 
 ## What changed in 1.15.0
