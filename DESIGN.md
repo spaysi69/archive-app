@@ -28,6 +28,7 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 | The shape of the shield | The four sections of the inventory, 01 to 04. Nothing else is a shield, except protection. |
 | The river | The wave that ends the green on the sign-in screen. Only there: page heads end in a straight line. |
 | The ribbon, yellow over blue | The current place in the sidebar. |
+| The whole emblem, faint | The empty ground around the map of Streetlights. Only there. |
 | The crown, the book, the cog, the star, the garland | Home, the archives, the machines, what is followed, "nothing left to do". |
 | Green, blue, yellow, red (`--em-*`) | The flat colour inside a pictogram or a drawing: kinds of document, sections, headline figures. Never text, never a background. |
 | The hand of the commune's name in Arabic | Alexandria, for Arabic titles only. |
@@ -50,7 +51,7 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 
 **Movement.** The emblem opens on the sign-in screen. Elsewhere, 120 to 280 ms, only to show where something came from, and nothing for people who asked Windows for less movement.
 
-**The map.** Only in Streetlights. The satellite image is the page; over it, only white lines (the commune's limit, thicker than the quarters), white names with a dark edge, and the poles. A state has its own shape as well as its colour: white circle to check, green circle working, red triangle faulty, yellow square under repair; the blue lozenge is a transformer. Four white corners frame a place the satellite image or street photos show and nobody has confirmed: it is a question, not a pole, so it never has a colour of its own; over the whole commune it shows only when asked for. The streets without lighting are an orange line, only while that view is on. A chosen pole has a white ring. What is outside the chosen quarter is paler, not hidden.
+**The map.** Only in Streetlights. The satellite image is the page, cut to the commune's outline: around it is only the page's own ground, with the commune's emblem faint at the bottom right. Over it, only white lines (the commune's limit, thicker than the quarters), white names with a dark edge, and the poles. A state has its own shape as well as its colour: white circle to check, green circle working, red triangle faulty, yellow square under repair; the blue lozenge is a transformer, the blue upright box an electrical cabinet. Four white corners frame a place the satellite image or street photos show and nobody has confirmed: it is a question, not a pole, so it never has a colour of its own; over the whole commune it shows only when asked for. The streets without lighting are an orange line, only while that view is on. A chosen pole has a white ring. What is outside the chosen quarter is paler, not hidden.
 
 ## Not here
 

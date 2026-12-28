@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.14.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.15.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,24 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.15.0
+
+- **The commune's plan now comes with the update.** Where a plan has already been loaded, the newer one is put in place
+  by itself the first time *Éclairage public* is opened. Everything done here is kept: poles added, moved or taken down,
+  numbers, situations, technical sheets, photos, history, and the places already answered. The version from before is kept
+  beside it. The plan travels encrypted: only an archive that already has the commune's plan can open it. A new archive
+  still loads it once with *Charger le plan*.
+- **Only the commune on the map.** The satellite image stops at the commune's outline. Around it, the commune's emblem shows
+  faintly.
+- **A photo to confirm a place.** *À confirmer* now asks for a photo of the pole before it is added. The photo shows when
+  the pole is clicked, and a click enlarges it. Any other pole can have photos too, up to six. They are made smaller, kept
+  in the shared folder and included in the daily backup.
+- **Right-click on the map** to add a pole, a transformer (*poste de transformation*) or an electrical cabinet (*armoire
+  électrique*) at that spot. The number is given automatically, in order, in its quarter: `EP-17-043`, `PT-17-02`,
+  `AR-17-01`. Right-click something already there to open it, add a photo, correct its position or take it down.
+- The transformers of the plan have a number, a page, photos and a history like the poles. Type `PT` or `AR` in the search
+  to list them. They are in the Excel list and in the map for a telephone.
 
 ## What changed in 1.14.0
 

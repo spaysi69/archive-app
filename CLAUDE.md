@@ -27,7 +27,7 @@ Never change `src/boot.js`: installed copies refuse an update whose `boot.js` is
 | `src/main/` | files, accounts, permissions, scanner, printing, backups, updates. Every permission is enforced here; the screens only hide what is not allowed. |
 | `src/renderer/app.js` | home, register, document, filing, settings |
 | `src/renderer/inv/` | the inventory of movable property. French and Arabic only, on purpose. |
-| `src/renderer/lights/`, `src/main/lights.js`, `lights-order.js` (its printed papers) | Streetlights (*Éclairage public*): Leaflet on Esri's satellite images. The commune's plan is loaded by the administrator into the shared folder, never kept in this public repository. |
+| `src/renderer/lights/`, `src/main/lights.js`, `lights-order.js` (its printed papers) | Streetlights (*Éclairage public*): Leaflet on Esri's satellite images. The commune's plan is never kept readable in this public repository: it travels encrypted (`lights-plan.sealed`, made by `tools/seal-plan.mjs`), and only an archive that already holds a plan can open it. Raise its `rev` to send a new one. |
 | `src/renderer/stamp/`, `copy/` | Cachets, Print 2.0 (keep that name) |
 | `src/renderer/ui.js` | notices, dialogs, menus, questions: use these, do not write others |
 
