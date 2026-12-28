@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="green">#0b4632</color>
+  <color name="white">#ffffff</color>
+  <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:statusBarColor">@color/green</item>
+    <item name="android:navigationBarColor">#000000</item>
+    <item name="android:windowBackground">@color/green</item>
+    <item name="android:colorAccent">@color/green</item>
+  </style>
+</resources>

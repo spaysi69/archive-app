@@ -52,3 +52,4 @@ button:active, .big:active { background: var(--press); } .big.go:active { filter
 .hello { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; max-width: 460px; margin: auto; } .hello h1 { font-size: 26px; font-weight: 600; } .hello .note { margin: 8px 0; color: var(--ink2); } .hello img { border-radius: 16px; } .link { min-height: 48px; padding: 0 16px; text-decoration: underline; }
 @media (orientation: landscape) and (max-height: 520px) { #app { display: grid; grid-template: var(--head) 1fr / 1fr 340px; } .bar { grid-column: 1 / 3; } .pole { grid-area: 2 / 2; overflow: auto; border-radius: 0; } #map { grid-area: 2 / 1; margin: 0; } .side { grid-area: 2 / 1; align-self: end; justify-self: end; } }
 @media (prefers-reduced-motion: reduce) { .mail.busy .i { animation: none; } }
+a.big { text-decoration: none; } a.big:not(.go) { color: inherit; }

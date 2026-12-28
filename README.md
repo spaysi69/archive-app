@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.2** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,15 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.16.2
+
+- **A real Android application for the street.** The code shown by *Téléphones* now offers to download *SIGRAM Terrain*,
+  install it, and open it already linked. It has its own icon and keeps the screen lit. iPhones go on with the page.
+- **What each telephone did.** In *Téléphones*, *Activité* shows for each phone the poles checked, the faults, the photos and
+  every action with its hour, for today, a week, a month or since the start. A click on a number goes to the pole; *Enregistrer
+  pour Excel* saves the list. The history of a pole says which phone it came from. The record starts with this version, and
+  a phone that is removed keeps its record. The telephones record the work done, never the way walked.
 
 ## What changed in 1.16.1
 
@@ -552,6 +561,13 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
 
 `updates/` holds the app itself, one compressed file per source file. `node tools/app.mjs unpack <folder>` turns it into a normal folder to work in, `pack` turns the folder back into a release, and `check` verifies the one that is here. `DESIGN.md` gives the rules for the screens, `CLAUDE.md` the way of working.
+
+### The Android application (`android/`)
+
+The screens of `terrain/` in an installed application: plain Java, no library, built with `android/build.sh` into
+`terrain/sigram-terrain.apk`. It reads the page, so it follows `terrain/` by itself; the copy inside serves when the page
+cannot be reached. Only a change in `android/` needs a new APK: raise `versionCode`, and sign it with the owner's key, which is
+not in the repository. Signed with another key, the telephones refuse the update.
 
 ### The telephone (`terrain/`)
 

@@ -1,0 +1,32 @@
+name: Try the app on Android
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['terrain/*', 'android/**', 'tools/android/**', '.github/workflows/android-check.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: { api: [30, 34] }
+    env: { IMAGE: "system-images;android-${{ matrix.api }};google_apis;x86_64" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo chmod 666 /dev/kvm
+      - run: node tools/app.mjs unpack ../sigram
+      - name: Android
+        run: |
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | sdkmanager --install "$IMAGE" emulator platform-tools > sdk.log 2>&1 || (tail -20 sdk.log; exit 1)
+          echo no | avdmanager create avd -n t -k "$IMAGE" -d pixel_5
+          (nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back emulated > emu.log 2>&1 &)
+          timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - run: node tools/android/terrain.cjs ../sigram run terrain/sigram-terrain.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "android-${{ matrix.api }}", path: run/shots }
