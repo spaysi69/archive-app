@@ -73,3 +73,7 @@ Gradients, glows, glass, big rounded corners, an icon in a coloured tile, colour
 4. Go through it with the keyboard only: everything can be reached, focus is visible, Escape closes one thing at a time, and focus returns to where it was.
 5. Open every menu and window on it, with each account: a missing import only shows when it is clicked.
 6. Run axe-core (WCAG 2 A and AA) on it: no findings. It cannot read text over a pattern: replace the lattice by its lightest colour first. Nothing scrolls sideways, nothing is cut without "…".
+
+## On the telephone (`terrain/`)
+
+Used standing in the street, one hand, in full sun or at night, sometimes with gloves. The map is the page; the pole in hand is in the panel at the bottom, under the thumb. Two answers, 60 px high; nothing that is touched is under 44 px. Text from 16 px, 14 for what comes second. The night screen is dark because lamps are checked at night. After an answer the next pole comes by itself, every answer can be undone, and a panel that changes by itself takes no answer for half a second. The accuracy of the GPS is always on the screen, never better than what the phone claims.

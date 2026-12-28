@@ -49,7 +49,14 @@ All of it is in *Éclairage public*.
   side. The quarters next to it follow, and so does the commune's outline when the border goes past it. Nothing changes
   before *Enregistrer la limite*. Poles that end up in the quarter with another quarter's number can keep it or be
   renumbered. *Remettre les limites du plan*, in the « … » menu, puts every border back, and a new plan does not undo them.
-- The satellite image comes back properly after an internet cut.
+- **The satellite image is kept on the computer.** The whole commune at 31 to 36 cm, as sharp as the online one, is
+  downloaded once in the background (65 MB, it goes on after a cut), then the map works without the internet. The button
+  *Image* chooses between the newest image (September 2025, from the internet) and the one kept here (July 2023, and April
+  2022 where that one stops).
+- **A telephone in the street.** In the « … » menu, *Téléphones*: give the phone a name and scan its code. The phone then
+  shows where one stands on the map, brings up the nearest pole by itself, and one tap says *En service* or *En panne*; also
+  photos, new poles, corrected places, what kind of lamp. It works with no network, by day or by night, in French and
+  Arabic, and hands its work over in groups, by a small free letterbox on Cloudflare or as a file.
 - **The printed papers look like the *Bordereau de réception*** of the inventory, in French and Arabic: *Situation de
   l'éclairage public*, *Bon d'intervention*, *Fiche de tournée*, *Endroits à confirmer*. The names at the top are those of
   the inventory's settings.
@@ -539,3 +546,15 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
 
 `updates/` holds the app itself, one compressed file per source file. `node tools/app.mjs unpack <folder>` turns it into a normal folder to work in, `pack` turns the folder back into a release, and `check` verifies the one that is here. `DESIGN.md` gives the rules for the screens, `CLAUDE.md` the way of working.
+
+### The telephone (`terrain/`)
+
+`terrain/` is the phone app, plain files served by GitHub Pages from `main`; `terrain/image/` is the satellite image, used by
+the phones and by SIGRAM itself. After changing a file there, raise `V` in `terrain/sw.js`, or phones keep the old one.
+The commune's map never goes through GitHub: SIGRAM sends it encrypted, with a key only that phone has.
+`src/main/field-letterbox.js` is the Cloudflare Worker that passes the parcels on; *Téléphones*, *Installer* explains how to
+set it up. Without it, the map and the work travel as encrypted files.
+
+Satellite image: © 2022, 2023 Maxar Technologies (now Vantor), from its Open Data Program,
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); colours matched, joined and moved to fit the online images.
+Not for commercial use.
