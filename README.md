@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.15.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,24 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.16.0
+
+All of it is in *Éclairage public*.
+
+- **Delete anything**: a pole, a transformer, a cabinet. *Supprimer* is at the bottom of its page, in the right-click menu,
+  and on the Delete key. It leaves the map, the lists and the figures. *Annuler* brings it straight back, and *Éléments
+  supprimés*, in the « … » menu, keeps everything that was deleted so it can be put back later. A new plan does not bring
+  deleted things back, and their numbers are not given again. *Déposer* is still there for a pole removed from the street.
+- **Choose several poles** with a frame drawn on the map, or by clicking each one, then change them together: in service,
+  faulty, linked to a cabinet, equipment filled in, deleted. Each change can be undone. Holding Shift does it at any time.
+- **Cabinets and transformers know their poles.** Link the poles each one feeds: lines show them on the map, and the
+  nearest ones can be suggested. A cabinet can be in service, faulty or under repair. When it is out of power, the poles it
+  feeds can be marked out with it, and put back with it.
+- **Cabinets and transformers have their own lines** beside the map, with a list. A faulty one turns red.
+- **Energy on the dashboard**: installed power, estimated use in a year, share of LED, by type of lamp, and the cost once an
+  administrator has entered the price of a kWh. It counts only the poles whose power is known.
+- The state of a faulty pole shows at the top of its page, and what removes it is kept apart at the bottom.
 
 ## What changed in 1.15.0
 

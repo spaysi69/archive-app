@@ -32,6 +32,9 @@ const [, , src, work] = process.argv, R = path.resolve(work), J = JSON.stringify
     for (const kind of ['transformer', 'cabinet']) await page.evaluate(k => api.lights.op('add', { at: [10.001, 10.001], kind: k }), kind); T('numbered by themselves', data().posts.map(p => p.kind[0] + p.q + p.n).join() === 't11,c11');
     await page.evaluate(() => api.lights.op('setState', { code: 'EP-01-001', state: 'fault', kind: 'off' }));
     await Promise.all(Array.from({ length: 8 }, (_, i) => page.evaluate(n => api.lights.op('setState', { code: `EP-01-0${n}`, state: 'ok' }), i + 10))); T('eight changes at once', data().poles.filter(p => p.s === 'ok').length === 8);
+    await page.evaluate(() => api.lights.op('feed', { from: 'AR-01-01', codes: ['EP-01-020', 'EP-01-021'], exact: true })); T('linked to a cabinet', data().poles.filter(p => p.a === 'AR-01-01').length === 2);
+    await page.evaluate(() => api.lights.op('remove', { codes: ['PT-01-01', 'EP-01-030'] })); T('deleted', data().posts.length === 1 && data().poles.length === 30 && data().trash.length === 2);
+    await page.evaluate(() => api.lights.op('restore', { codes: ['PT-01-01', 'EP-01-030'] })); T('put back', data().posts.length === 2 && data().poles.length === 31 && !data().trash.length);
     for (const [k, f] of [['round', 'tournee.pdf'], ['places', 'endroits.pdf'], ['report', 'rapport.pdf'], ['kml', 'carte.kml']]) { await save(f); await page.evaluate(k => api.lights.paper({ kind: k, q: 1 }), k); T(f, size(f) > 1500); }
     await save('bon.pdf'); await page.evaluate(() => api.lights.order({ codes: ['EP-01-001'], who: 'Équipe Exemple' })); T('bon.pdf', size('bon.pdf') > 1500 && data().poles[0].s === 'repair');
     await save('liste.csv'); await page.evaluate(() => api.lights.csv()); T('liste.csv', size('liste.csv') > 500);
