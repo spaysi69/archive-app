@@ -33,4 +33,11 @@ jobs:
         with: { name: "android-${{ matrix.api }}", path: run/shots }
       - name: The screens, small, in the log
         if: always()
-        run: for f in run/shots/*.png; do echo "SHOT $(basename $f .png) $(convert $f -resize 360x -quality 60 jpg:- | base64 -w0)"; done
+        run: |
+          pip install -q --break-system-packages pillow
+          python3 -c "
+          import glob, base64, io, os
+          from PIL import Image
+          for f in sorted(glob.glob('run/shots/*.png')):
+              i = Image.open(f).convert('RGB'); i = i.resize((360, i.height * 360 // i.width)); o = io.BytesIO(); i.save(o, 'JPEG', quality=60)
+              print('SHOT', os.path.basename(f)[:-4], base64.b64encode(o.getvalue()).decode())"

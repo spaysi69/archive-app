@@ -286,10 +286,12 @@ function pole() {
 /** after an answer, the next one to check, the nearest first */
 function onward() { S.step = null; S.held = false; const from = gps.at || (S.items.get(S.sel) || {}).at, l = near(from).filter(x => todo(x[1]) && x[1].code !== S.sel); S.sel = l.length ? l[0][1].code : null; draw(); const p = S.items.get(S.sel); if (p && !S.follow) M.map.setView(p.at, M.map.getZoom(), { animate: true }); }
 function step(n) { const l = near(gps.at || M.map.getCenter() && [M.map.getCenter().lat, M.map.getCenter().lng]).slice(0, 60); if (!l.length) return; const i = l.findIndex(x => x[1].code === S.sel); pick(l[(i + n + l.length) % l.length][1].code, true); }
+/** the photo, upright; older telephones refuse the option and read it as an image instead */
+const upright = f => createImageBitmap(f, { imageOrientation: 'from-image' }).catch(async () => { const i = new Image(), u = URL.createObjectURL(f.slice(0, f.size, f.type)); try { i.src = u; await i.decode(); return i; } finally { URL.revokeObjectURL(u); } });
 async function photo() {
   const f = await new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.capture = 'environment'; i.onchange = () => r(i.files[0]); i.oncancel = () => r(null); i.id = 'shot'; i.hidden = true; const old = $('#shot'); if (old) old.remove(); document.body.append(i); i.click(); }); if (!f) return null;
   try {
-    const b = await createImageBitmap(f, { imageOrientation: 'from-image' }), k = Math.min(1, 1280 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); b.close();
+    const b = await upright(f), k = Math.min(1, 1280 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); if (b.close) b.close();
     return new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .78))).arrayBuffer());
   } catch { toast(L('Cette photo ne peut pas être lue. Reprenez-la.', 'تعذرت قراءة هذه الصورة. أعد التقاطها.'), null, null, true); return null; }
 }

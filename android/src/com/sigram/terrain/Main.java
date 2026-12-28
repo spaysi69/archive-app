@@ -47,7 +47,7 @@ public class Main extends Activity {
   static final int PICK = 1, SHOT = 2, SAVE = 3, ASK_GPS = 11, ASK_CAMERA = 12;
   WebView web;
   volatile boolean inside;             // the copy inside the application is in use
-  boolean toldGps, shown;
+  boolean toldGps, shown; int opening;
   ValueCallback<Uri[]> chosen; File shot;
   GeolocationPermissions.Callback gps; String gpsFrom;
   final List<PermissionRequest> camera = new ArrayList<>(); boolean shotWaits;
@@ -82,8 +82,8 @@ public class Main extends Activity {
     String c = u.getQueryParameter("c"); return c != null && c.matches("[0-9a-f]{12}\\.[\\w-]{43}\\.[\\w-]{0,400}") ? c : null;
   }
   void open(Intent i) {
-    String c = code(i); String u = c == null ? HOME : HOME + "?l=" + System.currentTimeMillis() + "#" + c; shown = false; web.loadUrl(u);
-    web.postDelayed(() -> { if (!shown && !inside) { inside = true; web.stopLoading(); web.loadUrl(u); } }, 8000);   // a network that never answers
+    String c = code(i); String u = c == null ? HOME : HOME + "?l=" + System.currentTimeMillis() + "#" + c; int mine = ++opening; shown = false; web.loadUrl(u);
+    web.postDelayed(() -> { if (mine == opening && !shown && !inside) { inside = true; web.stopLoading(); web.loadUrl(u); } }, 8000);   // a network that never answers
   }
 
   /* ----- the copy inside the application */
@@ -108,7 +108,7 @@ public class Main extends Activity {
     @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) { useCopy(r); }
     @Override public void onReceivedHttpError(WebView v, WebResourceRequest r, WebResourceResponse e) { useCopy(r); }
     @Override public void onPageCommitVisible(WebView v, String u) { shown = true; }
-    @Override public void onPageFinished(WebView v, String u) { v.evaluateJavascript(FILES, null); }
+    @Override public void onPageFinished(WebView v, String u) { shown = true; v.evaluateJavascript(FILES, null); }
     @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { recreate(); return true; }   // short of memory: opened again, the work is on the disk
   }
   /** sharing and saving files, which a page inside an application cannot do by itself */
