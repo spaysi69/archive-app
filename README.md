@@ -34,12 +34,29 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
   images, with the commune's limit, its quarters and the transformers.
 - Each pole has a number of its own: `EP-17-042` is pole 42 of quarter 17. A number is given once and never reused.
 - Four situations, each with its shape, its colour and its word: *À contrôler*, *En service*, *En panne*,
-  *En réparation*. Every change is kept in the pole's history, with the date, the person and an observation.
-- Look a pole up by its number (`17-42`) or by its quarter, filter by situation, add a pole or correct its position by
-  clicking the map, take one down, export the list for Excel.
+  *En réparation*. A fault says what is wrong, whether it is a danger to the public, and who repairs it. Every change is
+  kept in the pole's history, with the date, the person and an observation.
+- *Modifier la carte*: drag a pole to move it, click beside the poles to add one, undo each step with *Annuler* or
+  Ctrl+Z. The arrow keys move the chosen pole by half a metre. Outside this mode nothing on the map can be moved by
+  accident.
+- *À confirmer (image)*: places where the satellite image seems to show a pole that the commune's plan does not have.
+  They are not poles until someone answers: *Oui* adds the pole, *Non* sets the place aside, and the next one comes up.
+- *Tableau de bord*: the share of poles working, the open faults, those that are late, the average time to repair, the
+  poles that fail again and again, and the figures of each quarter. The administrator sets the repair limits.
+- *Bon d'intervention*: a printable work order for a team, with the place of each pole and a code that leads there by
+  telephone.
+- *Contrôle du quartier*: after a night round, type the numbers that were off or damaged; all the others become *En
+  service* in one step. A sheet to carry on the round can be printed.
+- In the *…* menu: a report for the council (PDF), the map for a telephone (KML, for Google Earth and other map
+  applications), and *Voir les rues sans éclairage*, the streets more than 40 m from any pole of the plan.
+- *Fiche technique*: lamp, power, support, height, year and electrical cabinet; for one pole, or for its whole quarter
+  at once.
+- Look a pole up by its number (`17-42`), its quarter or its street, filter by situation, take one down, export the
+  list for Excel.
 - The first time, the administrator loads the commune's plan (*Charger le plan*). It stays in the shared folder, for
   every computer, and in the daily backup. The plan is not part of the application.
-- The satellite images (Esri) need the internet. Without it the poles, the quarters and the lists still work.
+- The satellite images (Esri) need the internet. Without it the poles, the quarters and the lists still work. Street
+  names come from OpenStreetMap.
 - The administrator gives access account by account: *Utilisateurs et droits* → *Fonctions*.
 
 ## What changed in 1.13.11
