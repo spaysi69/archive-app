@@ -58,6 +58,6 @@ a.big { text-decoration: none; } a.big:not(.go) { color: inherit; }
   #app, .veil, .me .cone, .cross::after { top: 0; right: 0; bottom: 0; left: 0; } .done { right: 0; bottom: 0; left: 0; } .gps::after { top: -6px; right: -6px; bottom: -6px; left: -6px; } #toast { left: 12px; right: 12px; }
   .gps { left: 12px; } .shut { right: 8px; } [dir=rtl] .gps { left: auto; right: 12px; } [dir=rtl] .shut { right: auto; left: 8px; }
   .mail, .side, .pole .t, .far, .st, .big, .mid, .two, .tick, .row, #toast, .hello { gap: 0; }
-  .mail .i, .far i, .mid .i { margin-inline-end: 7px; } .big .i { margin-inline-end: 10px; } .pole .t > * + * { margin-inline-start: 4px; } .st > * + *, .tick > * + *, .two > * + *, #toast > * + * { margin-inline-start: 10px; } .row > * + * { margin-inline-start: 14px; }
+  .mail .i, .far i, .mid .i, .st i { margin-inline-end: 7px; } .big .i { margin-inline-end: 10px; } .pole .t > * + * { margin-inline-start: 4px; } .tick > * + *, .two > * + *, #toast > * + * { margin-inline-start: 10px; } .row > * + * { margin-inline-start: 14px; }
   .side > * + * { margin-top: 10px; } .hello > * + * { margin-top: 12px; } .hello .note { margin: 20px 0 8px; }
 }
