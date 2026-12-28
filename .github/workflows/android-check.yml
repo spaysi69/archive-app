@@ -21,11 +21,12 @@ jobs:
       - run: node tools/app.mjs unpack ../sigram
       - name: Android
         run: |
+          echo "ANDROID_AVD_HOME=$HOME/.android/avd" >> $GITHUB_ENV; export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
           yes | sdkmanager --install "$IMAGE" emulator platform-tools > sdk.log 2>&1 || (tail -20 sdk.log; exit 1)
           echo no | avdmanager create avd -n t -k "$IMAGE" -d pixel_5
           (nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back emulated > emu.log 2>&1 &)
-          timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          timeout 150 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; exit 1; }
       - run: node tools/android/terrain.cjs ../sigram run terrain/sigram-terrain.apk
       - uses: actions/upload-artifact@v4
         if: always()
