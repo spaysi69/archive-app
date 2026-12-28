@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.13.11** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.14.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,20 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.14.0
+
+- **Éclairage public (Streetlights).** A new part, beside the inventory: every streetlight of the commune on satellite
+  images, with the commune's limit, its quarters and the transformers.
+- Each pole has a number of its own: `EP-17-042` is pole 42 of quarter 17. A number is given once and never reused.
+- Four situations, each with its shape, its colour and its word: *À contrôler*, *En service*, *En panne*,
+  *En réparation*. Every change is kept in the pole's history, with the date, the person and an observation.
+- Look a pole up by its number (`17-42`) or by its quarter, filter by situation, add a pole or correct its position by
+  clicking the map, take one down, export the list for Excel.
+- The first time, the administrator loads the commune's plan (*Charger le plan*). It stays in the shared folder, for
+  every computer, and in the daily backup. The plan is not part of the application.
+- The satellite images (Esri) need the internet. Without it the poles, the quarters and the lists still work.
+- The administrator gives access account by account: *Utilisateurs et droits* → *Fonctions*.
 
 ## What changed in 1.13.11
 

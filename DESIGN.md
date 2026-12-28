@@ -12,7 +12,7 @@ Read this before changing a screen. If a change needs a rule broken, change the 
 | The design of every part: frame, sidebar, buttons, fields, tables, dialogs | `src/renderer/gov.css`, in numbered sections |
 | The pictograms and the larger drawings | `src/renderer/icons.js` |
 | The lattice, the sign-in edge, the Arabic title font | `src/renderer/assets/zellige*.svg`, `bank-v.svg`, `fonts/` |
-| What belongs to one module only | `inv/inv.css`, `stamp/stamp.css`, `copy/copy.css` |
+| What belongs to one module only | `inv/inv.css`, `stamp/stamp.css`, `copy/copy.css`, `lights/lights.css` |
 | Words, in three languages | `src/renderer/i18n.js`, and `L(fr, ar)` in the inventory |
 
 `gov.css` is the only place that decides how a button, a table or a field looks. A module may place them, never restyle them.
@@ -49,6 +49,8 @@ Each part has one place in the app and one meaning. A new drawing starts from th
 **One main action per page.** One filled green button. The others are outlined; the rarest go in the "…" menu.
 
 **Movement.** The emblem opens on the sign-in screen. Elsewhere, 120 to 280 ms, only to show where something came from, and nothing for people who asked Windows for less movement.
+
+**The map.** Only in Streetlights. The satellite image is the page; over it, only white lines (the commune's limit, thicker than the quarters), white names with a dark edge, and the poles. A state has its own shape as well as its colour: white circle to check, green circle working, red triangle faulty, yellow square under repair; the blue lozenge is a transformer. A chosen pole has a white ring. What is outside the chosen quarter is paler, not hidden.
 
 ## Not here
 
