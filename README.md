@@ -39,7 +39,8 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
 - *Modifier la carte*: drag a pole to move it, click beside the poles to add one, undo each step with *Annuler* or
   Ctrl+Z. The arrow keys move the chosen pole by half a metre. Outside this mode nothing on the map can be moved by
   accident.
-- *À confirmer (image)*: places where the satellite image seems to show a pole that the commune's plan does not have.
+- *À confirmer*: places where the satellite image or street photos seem to show a pole that the commune's plan does not
+  have.
   They are not poles until someone answers: *Oui* adds the pole, *Non* sets the place aside, and the next one comes up.
   *Fiche pour le terrain* prints a quarter's places, each with a code that leads there by telephone.
 - *Tableau de bord*: the share of poles working, the open faults, those that are late, the average time to repair, the
@@ -57,7 +58,7 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
 - The first time, the administrator loads the commune's plan (*Charger le plan*). It stays in the shared folder, for
   every computer, and in the daily backup. The plan is not part of the application.
 - The satellite images (Esri) need the internet. Without it the poles, the quarters and the lists still work. Street
-  names come from OpenStreetMap.
+  names come from OpenStreetMap, the street photos from Mapillary.
 - The administrator gives access account by account: *Utilisateurs et droits* → *Fonctions*.
 
 ## What changed in 1.13.11
