@@ -1,7 +1,7 @@
 // Runs the Android application with an invented plan: node terrain.cjs <source folder> <work folder> <apk>. Needs a started emulator and adb.
 const { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 const [, , src, work, apk] = process.argv, R = path.resolve(work), ADB = path.join(process.env.ANDROID_HOME, 'platform-tools/adb'), APP = 'com.sigram.terrain';
-const adb = (...a) => execFileSync(ADB, a, { encoding: 'utf8', maxBuffer: 1e8, timeout: 90000 }), sh = c => { try { return adb('shell', c).trim(); } catch (e) { return String(e.stdout || ''); } };
+const adb = (...a) => execFileSync(ADB, a, { encoding: 'utf8', maxBuffer: 1e8, timeout: 90000 }), sh = c => { try { return adb('shell', c).trim(); } catch (e) { return String(e.stdout || '').trim(); } };
 const W = ms => new Promise(r => setTimeout(r, ms)), shot = n => fs.writeFileSync(path.join(R, 'shots', n + '.png'), execFileSync(ADB, ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 }));
 let bad = 0; const T = (n, c) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + n); };
 let ws = null;
@@ -58,9 +58,9 @@ const go = (...a) => adb('shell', 'am', 'start', '-n', APP + '/.Main', ...a);
   await ev("document.querySelector('[data-b=ok]').click()"); await W(1200); T('answered, on to the next', await ev("!/EP-01-003/.test(document.querySelector('#pole h2').textContent)"));
   // a photo with the telephone's own camera
   await ev("document.querySelector('[data-b=photo]').click()"); await W(6000); const cam = top(); T('the camera of the telephone opens: ' + cam, cam && cam !== APP); shot('6-camera');
-  for (let i = 0; i < 4 && top() !== APP; i++) {
+  for (let i = 0; i < 10 && top() !== APP; i++) {
     const ui = (sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml')).split('<node').filter(n => /clickable="true"/.test(n)), hit = re => { const n = ui.find(n => re.test(n)), b = n && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(n); if (b) sh(`input tap ${(+b[1] + +b[3]) / 2} ${(+b[2] + +b[4]) / 2}`); return !!b; };
-    hit(/text="(NEXT|Next|OK|Allow|ALLOW|While using the app|GOT IT)"/) || hit(/(id\/done|content-desc="(Done|OK|Valider)")/) || hit(/(id\/shutter|content-desc="(Shutter|Take photo)")/i) || sh('input keyevent 27'); await W(4000);
+    hit(/text="(NEXT|Next|OK|Allow|ALLOW|While using the app|GOT IT)"/) || hit(/(id\/done|content-desc="(Done|OK|Valider)")/) || hit(/(id\/shutter|content-desc="(Shutter|Take photo)")/i) || sh('input keyevent 27'); if (i > 3) console.log('      camera:', ui.map(n => (/content-desc="([^"]*)"/.exec(n) || [])[1] + '/' + (/resource-id="([^"]*)"/.exec(n) || [])[1]).join(', ')); await W(4000);
   }
   await W(2000); T('the photo comes back into the application', top() === APP && await until(ev, "/Photo/.test(document.querySelector('#toast').textContent)||/\\(1\\)/.test(document.querySelector('[data-b=photo]').textContent)", 10)); shot('7-photo');
   // handing the work over as a file
