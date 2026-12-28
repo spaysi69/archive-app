@@ -78,7 +78,11 @@ async function exchange(why) {
     if (go) await send(S.me, l);
     if (ask) { const r = await getMap(S.me, S.map ? S.v : ''); S.got = Date.now(); await kv.set('got', S.got); if (r) await take(r); }
     S.bad = ''; if (why === 'hand') toast(l.length ? L(`${nb(l.length)} envois faits`, `أُرسل ${nb(l.length)}`) : L('Tout est à jour', 'كل شيء محدَّث'));
-  } catch (e) { S.bad = e.message; if (why === 'hand' || !S.map) toast(e.message === 'denied' ? L('Ce téléphone n’est plus relié à SIGRAM. Scannez un nouveau code.', 'هذا الهاتف لم يعد مرتبطاً بـ SIGRAM. امسح رمزاً جديداً.') : L('L’envoi n’a pas abouti. Rien n’est perdu ; réessayez plus tard.', 'لم يتم الإرسال. لم يضع أي شيء؛ حاول لاحقاً.'), null, null, true); }
+  } catch (e) {
+    S.bad = e.message;
+    // a phone just linked: its map can take a minute to reach the letterbox nearest to it
+    if (e.message === 'denied' && !S.map && (S.tries = (S.tries || 0) + 1) < 8) { setTimeout(() => exchange('first'), 20000); toast(L('SIGRAM prépare la carte. Gardez cette page ouverte une minute.', 'يحضّر SIGRAM الخريطة. أبقِ هذه الصفحة مفتوحة دقيقة.')); }
+    else if (why === 'hand' || !S.map) toast(e.message === 'denied' ? L('Ce téléphone n’est plus relié à SIGRAM. Scannez un nouveau code.', 'هذا الهاتف لم يعد مرتبطاً بـ SIGRAM. امسح رمزاً جديداً.') : L('L’envoi n’a pas abouti. Rien n’est perdu ; réessayez plus tard.', 'لم يتم الإرسال. لم يضع أي شيء؛ حاول لاحقاً.'), null, null, true); }
   finally { busy = false; S.map && $('#map') ? draw() : render(); }
 }
 async function take({ v, map }) {
@@ -125,7 +129,7 @@ async function join(text) {
   if (S.ops.length && !confirm(L(`${S.ops.length} éléments n’ont pas été confirmés par SIGRAM et seront perdus. Continuer ?`, `${S.ops.length} عنصر لم يؤكده SIGRAM وسيضيع. متابعة؟`))) return false;
   await ops.clear(); for (const k of ['map', 'v', 'got', 'log']) await kv.set(k, null); Object.assign(S, { me: p, map: null, v: '', got: 0, ops: [], log: [], sel: null }); await kv.set('me', p);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  shut(); render(); exchange('hand'); render(); return true;
+  S.tries = 0; shut(); render(); exchange('hand'); render(); return true;
 }
 function paste() { const d = sheet(`<h2>${L('Coller le lien', 'لصق الرابط')}</h2><label class="f">${L('Lien donné par SIGRAM', 'الرابط الذي يعطيه SIGRAM')}<input id="link" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="big go" data-s="ok">${L('Relier ce téléphone', 'ربط هذا الهاتف')}</button>`, { ok: () => join($('#link').value) }); $('#link', d).focus(); }
 async function scan() {

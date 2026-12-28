@@ -28,7 +28,7 @@ Never change `src/boot.js`: installed copies refuse an update whose `boot.js` is
 | `src/renderer/app.js` | home, register, document, filing, settings |
 | `src/renderer/inv/` | the inventory of movable property. French and Arabic only, on purpose. |
 | `src/renderer/lights/`, `src/main/lights.js`, `lights-order.js` (its printed papers) | Streetlights (*Éclairage public*): Leaflet on Esri's satellite images. The commune's plan is never kept readable in this public repository: it travels encrypted (`lights-plan.sealed`, made by `tools/seal-plan.mjs`), and only an archive that already holds a plan can open it. Raise its `rev` to send a new one. |
-| `src/main/field.js`, `field-letterbox.js` | the telephones used in the street: encrypted parcels, and the Cloudflare Worker (KV) that passes them on |
+| `src/main/field.js`, `field-letterbox.js` | the telephones used in the street: encrypted parcels, and the Cloudflare Worker `sigram-terrain` (KV) that passes them on. Its address and password: `field-box.sealed`, made by `tools/seal-box.mjs`. `ARCHIVE_NO_BOX=1` in tests |
 | `terrain/` (in the repository itself, not packed) | the phone app, served by GitHub Pages from `main`. Raise `V` in `sw.js` when a file changes. `image/`: the satellite image, listed with its hashes in `src/main/lights-image.json` |
 | `src/renderer/stamp/`, `copy/` | Cachets, Print 2.0 (keep that name) |
 | `src/renderer/ui.js` | notices, dialogs, menus, questions: use these, do not write others |

@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,12 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.16.1
+
+- **The telephones need no set-up any more.** The commune's letterbox is ready and SIGRAM connects to it by itself: in
+  *Téléphones*, give the phone a name, scan its code, and the map and the work travel over the internet. A phone linked
+  before this version is shown its code once more.
 
 ## What changed in 1.16.0
 
@@ -552,8 +558,9 @@ The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) becaus
 `terrain/` is the phone app, plain files served by GitHub Pages from `main`; `terrain/image/` is the satellite image, used by
 the phones and by SIGRAM itself. After changing a file there, raise `V` in `terrain/sw.js`, or phones keep the old one.
 The commune's map never goes through GitHub: SIGRAM sends it encrypted, with a key only that phone has.
-`src/main/field-letterbox.js` is the Cloudflare Worker that passes the parcels on; *Téléphones*, *Installer* explains how to
-set it up. Without it, the map and the work travel as encrypted files.
+`src/main/field-letterbox.js` is the Cloudflare Worker that passes the parcels on (`sigram-terrain`, one KV store). Its address
+and password travel encrypted in `src/main/field-box.sealed`, made by `tools/seal-box.mjs`: only an archive that holds the plan
+can open it. Another commune sets up its own with *Téléphones*, *Installer*, or uses encrypted files.
 
 Satellite image: © 2022, 2023 Maxar Technologies (now Vantor), from its Open Data Program,
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); colours matched, joined and moved to fit the online images.
