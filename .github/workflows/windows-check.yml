@@ -1,0 +1,22 @@
+name: Try the app on Windows
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['updates/**', 'tools/windows/**', '.github/workflows/windows-check.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/app.mjs unpack ../sigram
+      - run: npm install --no-save --no-package-lock electron@45.7.0 playwright-core@1
+        working-directory: tools/windows
+      - run: node tools/windows/lights.cjs ../sigram run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: run/shots }

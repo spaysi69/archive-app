@@ -41,12 +41,13 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
   accident.
 - *À confirmer (image)*: places where the satellite image seems to show a pole that the commune's plan does not have.
   They are not poles until someone answers: *Oui* adds the pole, *Non* sets the place aside, and the next one comes up.
+  *Fiche pour le terrain* prints a quarter's places, each with a code that leads there by telephone.
 - *Tableau de bord*: the share of poles working, the open faults, those that are late, the average time to repair, the
   poles that fail again and again, and the figures of each quarter. The administrator sets the repair limits.
 - *Bon d'intervention*: a printable work order for a team, with the place of each pole and a code that leads there by
   telephone.
 - *Contrôle du quartier*: after a night round, type the numbers that were off or damaged; all the others become *En
-  service* in one step. A sheet to carry on the round can be printed.
+  service* in one step, and *Annuler* takes the whole check back. A sheet to carry on the round can be printed.
 - In the *…* menu: a report for the council (PDF), the map for a telephone (KML, for Google Earth and other map
   applications), and *Voir les rues sans éclairage*, the streets more than 40 m from any pole of the plan.
 - *Fiche technique*: lamp, power, support, height, year and electrical cabinet; for one pole, or for its whole quarter
