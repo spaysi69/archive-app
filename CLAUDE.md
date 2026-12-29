@@ -40,6 +40,8 @@ Everything shown on screen goes through `esc()`. The content security policy all
 Electron 45.7.0, and these variables:
 
 - `ARCHIVE_TEST_ROOT=<folder>`: an archive folder of its own. On first start it makes the accounts admin/admin and inventory/inventory.
+- The real accounts are on the commune's Cloudflare service (`src/main/cloud-accounts.js`). Only a test folder has accounts of its own.
+- The inventory and the streetlights go through the data service (`src/main/shared-data.js`): every change must pass by `mutate`, and its function may run again when another computer wrote first. With `ARCHIVE_TEST_ACCOUNTS`, always set `ARCHIVE_TEST_DATA` too, or a test would write in the real data.
 - `ARCHIVE_NO_SPLASH=1`, `ARCHIVE_NO_UPDATE=1`
 - `XDG_CONFIG_HOME=<folder>`: settings of its own, in `Archive/settings.json`. For English put `"lang":"en","frDefault":true`, otherwise the first start goes back to French.
 - `ARCHIVE_UPDATE_URL=<address>`: take updates from another server.

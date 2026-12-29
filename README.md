@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.17.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,23 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.17.0
+
+- **A new computer goes straight to the sign-in screen.** Install, type your name and password, and work. No shared folder
+  to give first, and no accounts made on the computer: admin / admin no longer opens anything. The accounts are the
+  commune's, checked over the internet, on every computer.
+- **The shared folder is asked for only when it is needed**: the first time someone shares a document, or wants to receive
+  one. Both people choose the same folder once. A computer that already works in the commune's shared folder keeps it.
+- **The AI key is typed once.** The administrator's computer passes it on, and the others receive it at sign-in. It is never
+  shown, and never written on the other computers.
+- **The inventory and Éclairage public are the same on every computer.** What one person records appears on the others
+  within a few seconds, and two computers never give the same inventory number. The main computer sends what it has once,
+  the first time an administrator signs in there after this update; nothing has to be typed or copied.
+- **Recording needs the internet** in these two sections. Without it, what is already there can still be read, and the
+  application says that nothing was saved.
+- **A computer that had started an inventory or a map of its own** receives the commune's instead. What it had is kept next
+  to it, in a copy named « avant-partage ».
 
 ## What changed in 1.16.1
 
