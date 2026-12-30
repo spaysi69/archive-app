@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.18.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.19.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,15 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.19.0
+
+- **The section Divers has no affectation.** Its lines without a service are no longer counted among « Non affecté » or
+  « Service à préciser »: their situation is « Divers », and the filter has it.
+- **Licences et consommables**: a list inside Divers for what was written among the computers by mistake (an expired
+  antivirus, a cable, a mouse). Select the lines, « Plus », « Ranger dans “Licences et consommables” ». The number already
+  printed does not change, and « Remettre dans sa section » puts a line back where it was.
+- **Services**: a box for each of the two, and the boxes line up.
 
 ## What changed in 1.18.0
 
