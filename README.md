@@ -35,7 +35,9 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
 - **The Président signs what commits the commune**: the yearly statement, the closing report of the inventory, the proposals of
   réforme, losses and thefts, the final exits, and the arrêtés as before. The other slips are internal and do not need it.
 - **Selling, giving or handing over a bien** asks for the délibération of the council and the visa of the governor, and prints them.
-  The commission gives its opinion; it does not decide.
+  The commission gives its opinion; it does not decide. The exit also carries the number of its procès-verbal.
+- **The one who receives signs too**: remise, transfer, repair, holder's sheet, sale or gift. The regional courts of accounts ask for it.
+- **Fiche de stock**: one card per supply, what came in, what went out; what is left is worked out by the application.
 - **Guide de procédure**: a table says, for each paper, the text it rests on and who signs it.
 
 ## What changed in 1.23.0
