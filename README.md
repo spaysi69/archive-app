@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.23.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.24.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,16 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.24.0
+
+- **The papers follow the texts** (loi organique 113-14, décret 2-17-451). « Bordereau de reclassement » is withdrawn: no text
+  provides for it. Licences and consumables stay in their list, and the yearly statement shows them apart, as stocks.
+- **The Président signs what commits the commune**: the yearly statement, the closing report of the inventory, the proposals of
+  réforme, losses and thefts, the final exits, and the arrêtés as before. The other slips are internal and do not need it.
+- **Selling, giving or handing over a bien** asks for the délibération of the council and the visa of the governor, and prints them.
+  The commission gives its opinion; it does not decide.
+- **Guide de procédure**: a table says, for each paper, the text it rests on and who signs it.
 
 ## What changed in 1.23.0
 
