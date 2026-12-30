@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.21.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.22.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,23 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.22.0
+
+- **Campagnes** replaces « Inventaire annuel »: count the whole commune, one service, one office or the store. Several can run
+  at once if they do not overlap, and each one can be left and taken up again.
+- **Count with a telephone or a hand-held reader** (Campagnes, Terminaux mobiles, Ajouter, then scan the code shown). It works
+  without a network, one scan after the other. It says at once whether the bien is at its place, already read, expected
+  elsewhere, or not in the register, and takes its condition. The readings arrive by themselves, or by file.
+- **Écarts**: missing, moved, incomplete lots, found but not in the register. Each one gets a reason and a decision, and the
+  register changes only when the campaign is closed. **Rapport de clôture** in PDF, and everything in Excel.
+- **Import an Excel inventory** (Biens, Importer): choose the columns, see what is ready and why the other lines are refused.
+  The refused lines can be saved with their reason. The numbers already given are kept, and a copy of the inventory is made before.
+- **Exports in real Excel files**: the whole register, the list on the screen with its filters, the movements and the history.
+- **Labels of 90 × 60 mm** with the number, a QR code and a Code 128 bar code, or only one of the two. The label is shown before printing.
+- **Four rights for the inventory accounts** (Utilisateurs et droits): Consultation, Relevé, Validation, Administration. The
+  accounts that exist keep all their rights.
+- **Accounting reference** on each bien, and a filter by category.
 
 ## What changed in 1.21.0
 
@@ -618,6 +635,14 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
 
 `updates/` holds the app itself, one compressed file per source file. `node tools/app.mjs unpack <folder>` turns it into a normal folder to work in, `pack` turns the folder back into a release, and `check` verifies the one that is here. `DESIGN.md` gives the rules for the screens, `CLAUDE.md` the way of working.
+
+### The telephone of the count (`comptage/`)
+
+`comptage/` is the page the telephones and hand-held readers use to count, plain files served by GitHub Pages from `main`. It
+takes its fonts, icons and QR reader from `terrain/lib/`. After changing a file there, raise `V` in `comptage/sw.js`.
+`src/main/count-phone.js` makes the parcels (same encryption and same letterbox as the streetlights; the ids start with `c0`),
+`src/main/campaign.js` holds the campaigns and the only place where a closing changes the register,
+`src/main/inv-rights.js` says which right each operation needs.
 
 ### The telephone (`terrain/`)
 
