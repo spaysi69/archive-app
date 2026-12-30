@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.22.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.23.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,20 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.23.0
+
+- **The papers to carry are filled in the application before printing** (Documents, Imprimés et états, « Remplir »): feuille de
+  passage, feuille de comptage, demande de matériel, carnet de bord, fiche du local, fiche de détenteur, décharge, arrêtés.
+  « Vierge » still prints the blank one. Each paper gets **its number by itself**, by kind and by year.
+- **What was found is written down afterwards and kept** (Documents, Feuilles): there or not, how many of a lot, condition, a remark
+  by bien, what was there and not in the list. Printed again, the paper carries all of it. A count sheet also fills the open
+  campaign, so nothing is counted twice. Cancelled papers keep their number.
+- **The visit of an office** (Feuille de route) holds its date, who received the visit and a remark by bien. Finishing the office
+  completes its feuille de passage.
+- **Slips** (transfer, return, repair, loss, reform, exit): « Compléter » writes what was left as a dotted line.
+- **New labels in every format**, 100 × 50 mm, 90 × 60 mm and A4, with the QR code, the bar code or both.
+- **The page behind the QR codes** has the same look.
 
 ## What changed in 1.22.0
 
