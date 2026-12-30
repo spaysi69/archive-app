@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.19.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.20.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,17 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.20.0
+
+- **Licences et consommables: where each line was.** The list has a column « Avant »: its section, and the service or what
+  the paper register wrote. The page of a line says it too.
+- **Bordereau de reclassement**: « Tout sélectionner », then « Bordereau de reclassement ». One paper says that these are
+  « matières et fournitures consommables », where each one was and where it goes. Its number is shown beside the line, and
+  it is printed again from there or from « Documents ». A line is never written on two papers. A blank one is in
+  « Imprimés et états ».
+- **Dates typed by hand**: the whole date can be typed, year included. The boxes took the first figure of the year for the
+  year (0002) and stopped there.
 
 ## What changed in 1.19.0
 
