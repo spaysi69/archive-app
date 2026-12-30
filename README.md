@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.20.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.21.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,25 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.21.0
+
+- **Feuille de route**, under Services: what is left to settle the inventory, in five steps (préparer, vérifier les bureaux,
+  retrouver, étiqueter et écrire, clôturer). « Maintenant » at the top says the one thing to do next. Each line says whether
+  it is something to print, to keep, to do or to find.
+- **The offices in walking order**, one place after the other. The « … » menu of a line moves it up, down, or to another place.
+- **The page of an office**: tick what is there (« Tout est là » for all at once), or scan the labels. What is there and not
+  in the list is found by the number written on it (45/22), its label or a word, and « C'est lui » puts it in this office. A
+  piece of a lot leaves its lot by itself.
+- **Part of a lot** (« En partie »), a wrong « C'est lui », a new bien entered by mistake: « Annuler » puts everything back as it was.
+- **Bureaux where the register has nothing** are listed under the tour: open one to visit it and note what is found.
+- **What the texts ask for is in the route**: the signed arrêté, the biens hors service (nothing thrown away or sold before the
+  decision), the numbered pages of the paper register, and the yearly statement to hand over before 31 March.
+- **Situation du patrimoine** follows article 119 of décret 2-17-451: 1 January, entries, exits, 31 December, in lines and in
+  value. It says how many lines have no known price. The arrêtés, the bordereau de reclassement and the guide name the exact articles.
+- A code whose check digit is wrong finds nothing instead of finding another bien.
+- **To print**: the sheet of an office or of a whole place, to fill in and have signed, and the whole route on paper.
+- The progress is read from the inventory: a bien seen says so on its own page, one not found waits in « Retrouver ».
 
 ## What changed in 1.20.0
 
