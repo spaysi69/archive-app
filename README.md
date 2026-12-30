@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.25.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.26.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,15 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.26.0
+
+- **A bien moved to another bureau of the same service**: staff scan its label, tap the green button, choose the bureau and type the code of their
+  service once (the phone keeps it). The declaration waits in Biens, « Déplacements »; the register changes only when the
+  inventory manager has seen the bien there, by scanning it with their own phone or from the desk. From one service to another, a
+  bordereau de transfert is still required.
+- **Two papers**: the list to carry through the bureaux, and the month's « État des déplacements internes ».
+- **Codes**: one per service, printed on a sheet for its head, and one for the manager. They can be changed or closed at any time.
 
 ## What changed in 1.25.0
 
