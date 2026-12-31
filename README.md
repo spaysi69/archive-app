@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.30.0** (see `VERSION`). The installer in this folder holds the same version: a new computer starts on it.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.30.1** (see `VERSION`). The installer in this folder holds 1.30.0: a new computer goes straight to the sign-in, then offers the latest version.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,13 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.30.1
+
+- **Fewer questions to the internet service.** SIGRAM asked every ten seconds whether another computer had recorded something,
+  even at night. It now asks every fifteen seconds for the person looking at it, every minute when it is behind another window,
+  and every five minutes when the computer is locked or nobody uses it. Whoever comes back has the news within seconds.
+- What you record still leaves at once, and only the lines that changed are sent.
 
 ## What changed in 1.30.0
 

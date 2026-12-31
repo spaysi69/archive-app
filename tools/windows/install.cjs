@@ -1,6 +1,6 @@
 // Installs the real installer on a Windows that never had SIGRAM and looks at its first screen: node install.cjs <work folder>
 const { _electron } = require('playwright-core'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
-const R = path.resolve(process.argv[2]), ROOT = path.resolve(__dirname, '../..'), at = n => path.join(ROOT, n), want = fs.readFileSync(at('VERSION'), 'utf8').trim();
+const R = path.resolve(process.argv[2]), ROOT = path.resolve(__dirname, '../..'), at = n => path.join(ROOT, n), want = /Archive-Setup-([\d.]+)\.exe/.exec(fs.readFileSync(at('Install.bat'), 'utf8'))[1];
 let bad = 0; const T = (n, c) => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + n); };
 const reg = n => { try { return execFileSync('reg', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ma.aitmelloul.archive', '/v', n]).toString().trim().split(/\s{2,}/).pop(); } catch { return ''; } };
 const wait = async (f, s) => { for (let i = 0; i < s * 2; i++) { if (f()) return true; await new Promise(r => setTimeout(r, 500)); } return false; };
