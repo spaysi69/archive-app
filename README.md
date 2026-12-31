@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.16.2** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.29.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -28,7 +28,7 @@ By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the co
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
 
-## What changed in 1.16.2
+## What changed in 1.29.0
 
 - **A real Android application for the street.** The code shown by *Téléphones* now offers to download *SIGRAM Terrain*,
   install it, and open it already linked. It has its own icon and keeps the screen lit. iPhones go on with the page.
@@ -36,6 +36,166 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
   every action with its hour, for today, a week, a month or since the start. A click on a number goes to the pole; *Enregistrer
   pour Excel* saves the list. The history of a pole says which phone it came from. The record starts with this version, and
   a phone that is removed keeps its record. The telephones record the work done, never the way walked.
+- **Work sent by a telephone is always written.** When another computer was recording at the same instant, SIGRAM could say it had
+  received the work of a telephone without writing it. It is now written every time.
+- *Activité* is kept on the computer where the telephone is linked, like the list of telephones.
+- Older Android telephones show the map and take photos properly.
+
+## What changed in 1.28.0
+
+- **Selecting**: Shift + click ticks every line from the last one ticked to this one; Ctrl + click on a line adds it. Above 600 lines,
+  « Sélectionner les … » takes the whole list.
+- **Imprimer la liste**: any selection, in every tab of Biens, prints as « Situation des biens »: number, designation, quantity, section,
+  situation, place, condition, last paper and value, with a total and a summary by situation.
+- **Vehicles and machines (section 03)** no longer have a label of their own: the plate identifies them. It is shown in the list, on the
+  sheet and on the papers, and finds or counts a vehicle when typed. Their number and QR code stay in the register. Those without a plate
+  are listed (« Véhicules sans immatriculation ») and are a step of the Feuille de route.
+
+## What changed in 1.27.1
+
+- **Licences et consommables**: the button now asks for the category, not the place: « Classer dans une catégorie ». Each line has its
+  own (licences et logiciels, consommables informatiques, fournitures de bureau, autres fournitures), suggested from its name, or one
+  for all. A line can be marked used up or expired, or returned to its section as a durable bien.
+- **Bordereau de rectification**: it says the category of each line. A line that has its bordereau already keeps the same number; the
+  paper is brought up to date and printed again.
+
+## What changed in 1.27.0
+
+- **Licences et consommables**: one button, « Où les mettre maintenant ? », for one line, some or all. In the store, in a service, used up, or
+  back in its section: the register is put right at once, the bordereau de rectification is printed, and it says what to write on
+  the paper register. The list shows where each line is now.
+- **Feuille de route**: every line has the button that does it. The days of the visits are proposed and a notice printed for each service,
+  the folders get their labels, prices are typed one under the other, the paper register is written page by page, the
+  proposal for reform opens with the biens ticked, the signed sheets go to the scanner.
+- **Done by itself**: what a button did is ticked. A paper to be signed waits, « Imprimé », until it is said to be signed. What is
+  finished goes to the bottom.
+
+## What changed in 1.26.0
+
+- **A bien moved to another bureau of the same service**: staff scan its label, tap the green button, choose the bureau and type the code of their
+  service once (the phone keeps it). The declaration waits in Biens, « Déplacements »; the register changes only when the
+  inventory manager has seen the bien there, by scanning it with their own phone or from the desk. From one service to another, a
+  bordereau de transfert is still required.
+- **Two papers**: the list to carry through the bureaux, and the month's « État des déplacements internes ».
+- **Codes**: one per service, printed on a sheet for its head, and one for the manager. They can be changed or closed at any time.
+
+## What changed in 1.25.0
+
+- **Bordereau de rectification du registre**: the paper for supplies written by mistake with the durable biens. It says where each
+  one was, where it goes and why; the manager and the Président sign it. No text sets a form for it, so it says it is internal.
+- **Every slip of the commune is a « bordereau »** (بيان), no longer a « bon »: transfer, return, repair, final exit, streetlights.
+  Suppliers' papers keep their name (bon de commande, bon de livraison). Numbers do not change.
+- **The QR code of the guide opens a page**: the texts, the path of a bien, the papers and who signs them.
+- **The QR code of an item's sheet**, and the one shown beside it on screen, open its page too.
+
+## What changed in 1.24.0
+
+- **The papers follow the texts** (loi organique 113-14, décret 2-17-451). « Bordereau de reclassement » is withdrawn: no text
+  provides for it. Licences and consumables stay in their list, and the yearly statement shows them apart, as stocks.
+- **The Président signs what commits the commune**: the yearly statement, the closing report of the inventory, the proposals of
+  réforme, losses and thefts, the final exits, and the arrêtés as before. The other slips are internal and do not need it.
+- **Selling, giving or handing over a bien** asks for the délibération of the council and the visa of the governor, and prints them.
+  The commission gives its opinion; it does not decide. The exit also carries the number of its procès-verbal.
+- **The one who receives signs too**: remise, transfer, repair, holder's sheet, sale or gift. The regional courts of accounts ask for it.
+- **Fiche de stock**: one card per supply, what came in, what went out; what is left is worked out by the application.
+- **Guide de procédure**: a table says, for each paper, the text it rests on and who signs it.
+
+## What changed in 1.23.0
+
+- **The papers to carry are filled in the application before printing** (Documents, Imprimés et états, « Remplir »): feuille de
+  passage, feuille de comptage, demande de matériel, carnet de bord, fiche du local, fiche de détenteur, décharge, arrêtés.
+  « Vierge » still prints the blank one. Each paper gets **its number by itself**, by kind and by year.
+- **What was found is written down afterwards and kept** (Documents, Feuilles): there or not, how many of a lot, condition, a remark
+  by bien, what was there and not in the list. Printed again, the paper carries all of it. A count sheet also fills the open
+  campaign, so nothing is counted twice. Cancelled papers keep their number.
+- **The visit of an office** (Feuille de route) holds its date, who received the visit and a remark by bien. Finishing the office
+  completes its feuille de passage.
+- **Slips** (transfer, return, repair, loss, reform, exit): « Compléter » writes what was left as a dotted line.
+- **New labels in every format**, 100 × 50 mm, 90 × 60 mm and A4, with the QR code, the bar code or both.
+- **The page behind the QR codes** has the same look.
+
+## What changed in 1.22.0
+
+- **Campagnes** replaces « Inventaire annuel »: count the whole commune, one service, one office or the store. Several can run
+  at once if they do not overlap, and each one can be left and taken up again.
+- **Count with a telephone or a hand-held reader** (Campagnes, Terminaux mobiles, Ajouter, then scan the code shown). It works
+  without a network, one scan after the other. It says at once whether the bien is at its place, already read, expected
+  elsewhere, or not in the register, and takes its condition. The readings arrive by themselves, or by file.
+- **Écarts**: missing, moved, incomplete lots, found but not in the register. Each one gets a reason and a decision, and the
+  register changes only when the campaign is closed. **Rapport de clôture** in PDF, and everything in Excel.
+- **Import an Excel inventory** (Biens, Importer): choose the columns, see what is ready and why the other lines are refused.
+  The refused lines can be saved with their reason. The numbers already given are kept, and a copy of the inventory is made before.
+- **Exports in real Excel files**: the whole register, the list on the screen with its filters, the movements and the history.
+- **Labels of 90 × 60 mm** with the number, a QR code and a Code 128 bar code, or only one of the two. The label is shown before printing.
+- **Four rights for the inventory accounts** (Utilisateurs et droits): Consultation, Relevé, Validation, Administration. The
+  accounts that exist keep all their rights.
+- **Accounting reference** on each bien, and a filter by category.
+
+## What changed in 1.21.0
+
+- **Feuille de route**, under Services: what is left to settle the inventory, in five steps (préparer, vérifier les bureaux,
+  retrouver, étiqueter et écrire, clôturer). « Maintenant » at the top says the one thing to do next. Each line says whether
+  it is something to print, to keep, to do or to find.
+- **The offices in walking order**, one place after the other. The « … » menu of a line moves it up, down, or to another place.
+- **The page of an office**: tick what is there (« Tout est là » for all at once), or scan the labels. What is there and not
+  in the list is found by the number written on it (45/22), its label or a word, and « C'est lui » puts it in this office. A
+  piece of a lot leaves its lot by itself.
+- **Part of a lot** (« En partie »), a wrong « C'est lui », a new bien entered by mistake: « Annuler » puts everything back as it was.
+- **Bureaux where the register has nothing** are listed under the tour: open one to visit it and note what is found.
+- **What the texts ask for is in the route**: the signed arrêté, the biens hors service (nothing thrown away or sold before the
+  decision), the numbered pages of the paper register, and the yearly statement to hand over before 31 March.
+- **Situation du patrimoine** follows article 119 of décret 2-17-451: 1 January, entries, exits, 31 December, in lines and in
+  value. It says how many lines have no known price. The arrêtés, the bordereau de reclassement and the guide name the exact articles.
+- A code whose check digit is wrong finds nothing instead of finding another bien.
+- **To print**: the sheet of an office or of a whole place, to fill in and have signed, and the whole route on paper.
+- The progress is read from the inventory: a bien seen says so on its own page, one not found waits in « Retrouver ».
+
+## What changed in 1.20.0
+
+- **Licences et consommables: where each line was.** The list has a column « Avant »: its section, and the service or what
+  the paper register wrote. The page of a line says it too.
+- **Bordereau de reclassement**: « Tout sélectionner », then « Bordereau de reclassement ». One paper says that these are
+  « matières et fournitures consommables », where each one was and where it goes. Its number is shown beside the line, and
+  it is printed again from there or from « Documents ». A line is never written on two papers. A blank one is in
+  « Imprimés et états ».
+- **Dates typed by hand**: the whole date can be typed, year included. The boxes took the first figure of the year for the
+  year (0002) and stopped there.
+
+## What changed in 1.19.0
+
+- **The section Divers has no affectation.** Its lines without a service are no longer counted among « Non affecté » or
+  « Service à préciser »: their situation is « Divers », and the filter has it.
+- **Licences et consommables**: a list inside Divers for what was written among the computers by mistake (an expired
+  antivirus, a cable, a mouse). Select the lines, « Plus », « Ranger dans “Licences et consommables” ». The number already
+  printed does not change, and « Remettre dans sa section » puts a line back where it was.
+- **Services**: a box for each of the two, and the boxes line up.
+
+## What changed in 1.18.0
+
+- **The inventory can be completed from old registers and a count.** Paramètres, « Importer la reprise… », then the file
+  prepared for the commune: it adds the old lines, writes in which office each piece was seen, and splits a lot when its
+  pieces are in several offices. No number already printed changes, and what somebody has moved by hand stays where it is.
+- **Nothing is lost if the file was the wrong one**: a copy of the inventory is kept just before, and the same file cannot
+  be added twice.
+- **Services**: « Autre affectation » names the first destinations and counts the others, instead of a long list.
+- **Tableau de bord**: a section past 210 lines counts its continuation registers.
+
+## What changed in 1.17.0
+
+- **A new computer goes straight to the sign-in screen.** Install, type your name and password, and work. No shared folder
+  to give first, and no accounts made on the computer: admin / admin no longer opens anything. The accounts are the
+  commune's, checked over the internet, on every computer.
+- **The shared folder is asked for only when it is needed**: the first time someone shares a document, or wants to receive
+  one. Both people choose the same folder once. A computer that already works in the commune's shared folder keeps it.
+- **The AI key is typed once.** The administrator's computer passes it on, and the others receive it at sign-in. It is never
+  shown, and never written on the other computers.
+- **The inventory and Éclairage public are the same on every computer.** What one person records appears on the others
+  within a few seconds, and two computers never give the same inventory number. The main computer sends what it has once,
+  the first time an administrator signs in there after this update; nothing has to be typed or copied.
+- **Recording needs the internet** in these two sections. Without it, what is already there can still be read, and the
+  application says that nothing was saved.
+- **A computer that had started an inventory or a map of its own** receives the commune's instead. What it had is kept next
+  to it, in a copy named « avant-partage ».
 
 ## What changed in 1.16.1
 
@@ -561,6 +721,14 @@ Computers on 1.7.0 receive 1.8.0 through the *Mettre à jour* button as a full d
 The installer is stored in two parts (`Archive-Setup.part0` and `.part1`) because GitHub limits single files to 100 MB. `VERSION` and `SHA256` describe the joined file. `inventaire/` is the public page behind the inventory QR codes (GitHub Pages).
 
 `updates/` holds the app itself, one compressed file per source file. `node tools/app.mjs unpack <folder>` turns it into a normal folder to work in, `pack` turns the folder back into a release, and `check` verifies the one that is here. `DESIGN.md` gives the rules for the screens, `CLAUDE.md` the way of working.
+
+### The telephone of the count (`comptage/`)
+
+`comptage/` is the page the telephones and hand-held readers use to count, plain files served by GitHub Pages from `main`. It
+takes its fonts, icons and QR reader from `terrain/lib/`. After changing a file there, raise `V` in `comptage/sw.js`.
+`src/main/count-phone.js` makes the parcels (same encryption and same letterbox as the streetlights; the ids start with `c0`),
+`src/main/campaign.js` holds the campaigns and the only place where a closing changes the register,
+`src/main/inv-rights.js` says which right each operation needs.
 
 ### The Android application (`android/`)
 

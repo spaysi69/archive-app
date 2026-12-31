@@ -31,6 +31,7 @@ Never change `src/boot.js`: installed copies refuse an update whose `boot.js` is
 | `src/main/field.js`, `field-letterbox.js` | the telephones used in the street: encrypted parcels, and the Cloudflare Worker `sigram-terrain` (KV) that passes them on. Its address and password: `field-box.sealed`, made by `tools/seal-box.mjs`. `ARCHIVE_NO_BOX=1` in tests |
 | `terrain/` (in the repository itself, not packed) | the phone app, served by GitHub Pages from `main`. Raise `V` in `sw.js` when a file changes. `image/`: the satellite image, listed with its hashes in `src/main/lights-image.json` |
 | `android/` (not packed) | the Android application around `terrain/`; `build.sh` makes `terrain/sigram-terrain.apk`, signed with the owner's key (never in the repository) |
+| `comptage/` (in the repository itself, not packed) | the page of the telephones that count the biens, served by GitHub Pages from `main`; uses `terrain/lib/`. Raise `V` in its `sw.js` when a file changes. Main side: `src/main/count-phone.js`, `campaign.js`, `inv-rights.js` |
 | `src/renderer/stamp/`, `copy/` | Cachets, Print 2.0 (keep that name) |
 | `src/renderer/ui.js` | notices, dialogs, menus, questions: use these, do not write others |
 
@@ -41,6 +42,8 @@ Everything shown on screen goes through `esc()`. The content security policy all
 Electron 45.7.0, and these variables:
 
 - `ARCHIVE_TEST_ROOT=<folder>`: an archive folder of its own. On first start it makes the accounts admin/admin and inventory/inventory.
+- The real accounts are on the commune's Cloudflare service (`src/main/cloud-accounts.js`). Only a test folder has accounts of its own.
+- The inventory and the streetlights go through the data service (`src/main/shared-data.js`): every change must pass by `mutate`, and its function may run again when another computer wrote first. With `ARCHIVE_TEST_ACCOUNTS`, always set `ARCHIVE_TEST_DATA` too, or a test would write in the real data.
 - `ARCHIVE_NO_SPLASH=1`, `ARCHIVE_NO_UPDATE=1`
 - `XDG_CONFIG_HOME=<folder>`: settings of its own, in `Archive/settings.json`. For English put `"lang":"en","frDefault":true`, otherwise the first start goes back to French.
 - `ARCHIVE_UPDATE_URL=<address>`: take updates from another server.
