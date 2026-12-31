@@ -142,7 +142,8 @@ public class Main extends Activity {
     /** the bar of the telephone takes the colour of the screen: the paper of the opening, then the green */
     @JavascriptInterface public void tone(String colour, boolean light) {
       if (colour == null || !colour.matches("#[0-9a-f]{6}")) return;
-      runOnUiThread(() -> { getWindow().setStatusBarColor(android.graphics.Color.parseColor(colour)); web.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0); });
+      runOnUiThread(() -> { getWindow().setStatusBarColor(android.graphics.Color.parseColor(colour)); View d = getWindow().getDecorView(); d.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
+        if (Build.VERSION.SDK_INT >= 30 && d.getWindowInsetsController() != null) d.getWindowInsetsController().setSystemBarsAppearance(light ? android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0, android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS); });
     }
     @JavascriptInterface public void save(String name, String data) {
       byte[] b = Base64.decode(data, Base64.DEFAULT);
