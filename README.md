@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.29.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.30.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,21 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.30.0
+
+- **The electrical cabinets are on the map.** The cabinets of the commune's audit of early 2025 come with this version, each in its
+  quarter with its own number. Its sheet shows what the auditor found: earthing, protection, door, cables, meter and reading,
+  measurements, remarks. A cabinet you had already placed keeps its number, its state and its photos and receives the audit.
+- **Dashboard, *Armoires*.** The cabinets to put right, the gravest first, for one finding or for all. The list prints with a code
+  that leads to each cabinet, and opens in Excel. A cabinet marked *En service* since the audit leaves the list.
+- **Dashboard, *Électricité*.** The electricity contracts and their bills by quarter: cost of each year, kWh, average price, the
+  largest contracts and the largest rises. An amount that cannot be right is marked *à vérifier* and is in no total until it is
+  corrected. The next bills are written there too. On a cabinet, *Relier un contrat* says which contract pays for it.
+- **Dashboard, *Avenues*.** The lighting columns counted along the avenues: columns, lamps, cable, height, current.
+- The search also finds a cabinet by its audit number, its meter or its contract. The report for the council has the electricity
+  bills and the state of the cabinets.
+- Your poles, states, photos and links are not touched.
 
 ## What changed in 1.29.0
 
