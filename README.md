@@ -40,7 +40,7 @@ For the street only (*Éclairage public*, telephones): nothing changes on the co
 - **Push the panel left or right** to change pole; pull a page down to close it; the telephone's *back* closes what is open.
 - The menu shows **what was done today**: poles checked, faults, photos. The list of quarters starts with the one you are in and
   shows how far each has got.
-- With its first map, the telephone offers to keep the satellite image, so that the street no longer needs the internet.
+- Once, the telephone offers to keep the satellite image, so that the street no longer needs the internet.
 - Telephones already linked take the new screens by themselves, the next time they are opened with a network, and keep their
   work. To have the new opening screen of Android as well, install the application again over the old one.
 

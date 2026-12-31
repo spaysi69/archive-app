@@ -108,11 +108,11 @@ async function take({ v, map }) {
   // what SIGRAM has answered is in the archive: the telephone can let it go
   for (const o of S.ops.slice()) { const a = map.done[o.id]; if (a == null) continue; if (a === '!' || a === '~') { S.log.unshift({ a, code: o.code || '', t: o.t }); S.log = S.log.slice(0, 50); await kv.set('log', S.log); } else if (S.sel === '+' + o.id) S.sel = a; await ops.del(o.id); S.ops.splice(S.ops.indexOf(o), 1); }
   for (const o of S.ops) if (o.code && o.code[0] === '+') { const a = map.done[o.code.slice(1)]; if (a && a.length > 1) { o.code = a; await ops.put(o); } }
-  build(); if (first) { render(); if (S.me.url || navigator.onLine) offerImage(); }
+  build(); if (first) { render(); offerImage(); }
 }
-/** once, with the first map: without the image kept on the telephone, the street costs data and needs the network */
+/** once, with the first map or at the next opening with a network: without the image kept on the telephone, the street costs data and needs the network */
 async function offerImage() {
-  if (!S.names || whole() || await kv.get('asked')) return; await kv.set('asked', 1);
+  if (!S.map || !S.names || whole() || getting || !navigator.onLine || $('.veil') || await kv.get('asked')) return; await kv.set('asked', 1);
   sheet(`<h2>${L('Garder l’image satellite sur ce téléphone ?', 'حفظ صورة القمر الصناعي في هذا الهاتف؟')}</h2><p>${L('65 Mo, une seule fois, de préférence par Wi-Fi. Dans la rue, la carte n’a ensuite plus besoin d’internet.', '65 م.ب، مرة واحدة، ويفضل عبر الواي فاي. بعدها لا تحتاج الخريطة في الشارع إلى الإنترنت.')}</p><button class="big go" data-s="yes">${icon('net')}${L('Télécharger l’image', 'تحميل الصورة')}</button><button class="big" data-s="shut">${L('Plus tard', 'لاحقاً')}</button>`, { yes: () => { shut(); keepImage(); } });
 }
 async function byFile() {
@@ -452,6 +452,7 @@ let lock = null; const awake = async () => { try { if (S.map && navigator.wakeLo
   build(); render();
   if (location.hash.length > 20) { const h = location.hash; history.replaceState(null, '', location.pathname); if (android && !(S.me && S.map)) offer(h); else await join(h); }
   if (window.Opening) Opening.ready();
+  offerImage();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   exchange('open'); setInterval(() => { if (document.visibilityState === 'visible') exchange('time'); }, 6e4);
   addEventListener('online', () => { chips(); exchange('time'); }); addEventListener('offline', chips);

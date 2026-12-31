@@ -44,13 +44,13 @@ const go = (...a) => adb('shell', 'am', 'start', '-n', APP + '/.Main', ...a);
   // opened by the phone's page, with the code of SIGRAM
   for (const p of ['ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'CAMERA']) sh(`pm grant ${APP} android.permission.${p}`);
   adb('emu', 'geo', 'fix', '10.00002', '10.00061');
-  go(); ev = await page(); T('says it is the application', await ev("/ SigramTerrain\\//.test(navigator.userAgent)")); T('does not offer to install itself', !await ev("!!document.querySelector('a[href$=\".apk\"]')")); await W(1500); shot('2-welcome');
+  go(); ev = await page(); T('says it is the application', await ev("/ SigramTerrain\\//.test(navigator.userAgent)")); T('does not offer to install itself', !await ev("!!document.querySelector('a[href$=\".apk\"]')")); for (let i = 0; i < 3; i++) shot('2-opening-' + i); T('the opening ends by itself', await until(ev, 'Opening.over', 15)); console.log('      opening:', await ev("Opening.why||'the film'")); await W(700); shot('2-welcome');
   await ev("document.querySelector('[data-h=scan]').click()"); T('the camera shows in the page', await until(ev, "(document.querySelector('video')||{}).videoWidth>0")); shot('3-scan');
   sh('input keyevent 4'); await W(1500); T('back closes the camera, not the application', !await ev("!!document.querySelector('.veil')") && top() === APP);
   adb('shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-c', 'android.intent.category.BROWSABLE', '-d', `'sigram-terrain://lier?c=${code}'`); await W(4000); ev = await page();
   T('linked by the code', await until(ev, "!!document.querySelector('[data-f=map]')")); shot('4-linked');
   await ev(`(()=>{const i=document.querySelector('[data-f=map]'),d=new DataTransfer();d.items.add(new File([${JSON.stringify(map)}],'carte.txt',{type:'text/plain'}));i.files=d.files;i.onchange()})()`);
-  T('the map is there', await until(ev, "!!document.querySelector('#pole')", 25)); T('the image is offered once', await until(ev, "!!document.querySelector('.veil [data-s=yes]')")); await ev("document.querySelector('.veil [data-s=shut]').click()"); await W(400);
+  T('the map is there', await until(ev, "!!document.querySelector('#pole')", 25)); await W(1500); T('no download offered without a network', await ev("!document.querySelector('.veil')"));
   for (let i = 0; i < 6; i++) { adb('emu', 'geo', 'fix', '10.00002', (10.00061 + i * 1e-6).toFixed(6)); await W(1000); }
   T('the GPS brings the nearest pole', await until(ev, "/EP-01-003/.test((document.querySelector('#pole h2')||{}).textContent)", 30)); console.log('     ', await ev("document.querySelector('.gps').textContent+' | '+(document.querySelector('.far')||{}).textContent")); await W(1500); shot('5-pole');
   T('the map fills the screen', await ev("document.querySelector('#map').clientHeight>innerHeight*.4 && document.querySelector('.gps').getBoundingClientRect().left>=0"));
