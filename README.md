@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.26.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.27.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,17 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.27.0
+
+- **Licences et consommables**: one button, « Où les mettre maintenant ? », for one line, some or all. In the store, in a service, used up, or
+  back in its section: the register is put right at once, the bordereau de rectification is printed, and it says what to write on
+  the paper register. The list shows where each line is now.
+- **Feuille de route**: every line has the button that does it. The days of the visits are proposed and a notice printed for each service,
+  the folders get their labels, prices are typed one under the other, the paper register is written page by page, the
+  proposal for reform opens with the biens ticked, the signed sheets go to the scanner.
+- **Done by itself**: what a button did is ticked. A paper to be signed waits, « Imprimé », until it is said to be signed. What is
+  finished goes to the bottom.
 
 ## What changed in 1.26.0
 
