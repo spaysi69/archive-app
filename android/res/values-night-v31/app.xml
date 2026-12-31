@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 shows a screen of its own first: only the paper, on which the emblem then draws itself -->
+<resources>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:statusBarColor">@color/paper</item>
+    <item name="android:navigationBarColor">#000000</item>
+    <item name="android:windowBackground">@color/paper</item>
+    <item name="android:windowSplashScreenBackground">@color/paper</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/nothing</item>
+  </style>
+</resources>

@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Base64;
+import android.view.View;
 import android.view.WindowManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
@@ -61,6 +62,7 @@ public class Main extends Activity {
     super.onCreate(b);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     web = new WebView(this);
+    web.setBackgroundColor(getColor(R.color.paper));   // the first thing seen is the paper the emblem draws itself on
     setContentView(web);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setGeolocationEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
@@ -90,10 +92,10 @@ public class Main extends Activity {
   WebResourceResponse copy(Uri u) {
     if (!ours(u)) return null;
     String n = u.getPath().substring(ROOT.length()); if (n.isEmpty()) n = "index.html";
-    if (n.contains("..") || n.endsWith(".webp")) return null;   // the satellite image is not inside
+    if (n.contains("..") || n.startsWith("image/") && n.endsWith(".webp")) return null;   // the satellite image is not inside
     try {
       InputStream in = getAssets().open("terrain/" + n); Map<String, String> h = new HashMap<>(); h.put("Cache-Control", "no-store");
-      String m = n.endsWith(".html") ? "text/html" : n.endsWith(".js") ? "text/javascript" : n.endsWith(".css") ? "text/css" : n.endsWith(".json") ? "application/json" : n.endsWith(".webmanifest") ? "application/manifest+json" : n.endsWith(".png") ? "image/png" : n.endsWith(".woff2") ? "font/woff2" : "application/octet-stream";
+      String m = n.endsWith(".html") ? "text/html" : n.endsWith(".js") ? "text/javascript" : n.endsWith(".css") ? "text/css" : n.endsWith(".json") ? "application/json" : n.endsWith(".webmanifest") ? "application/manifest+json" : n.endsWith(".png") ? "image/png" : n.endsWith(".webp") ? "image/webp" : n.endsWith(".svg") ? "image/svg+xml" : n.endsWith(".woff2") ? "font/woff2" : "application/octet-stream";
       return new WebResourceResponse(m, m.startsWith("text") || m.contains("json") ? "utf-8" : null, 200, "OK", h, in);
     } catch (Exception e) { return null; }
   }
@@ -136,6 +138,11 @@ public class Main extends Activity {
         ClipData c = ClipData.newRawUri("", l.get(0)); for (int k = 1; k < l.size(); k++) c.addItem(new ClipData.Item(l.get(k))); i.setClipData(c);
         runOnUiThread(() -> go(Intent.createChooser(i, null)));
       } catch (Exception e) { runOnUiThread(() -> say(t("Le fichier n’a pas pu être préparé.", "تعذر تحضير الملف."))); }
+    }
+    /** the bar of the telephone takes the colour of the screen: the paper of the opening, then the green */
+    @JavascriptInterface public void tone(String colour, boolean light) {
+      if (colour == null || !colour.matches("#[0-9a-f]{6}")) return;
+      runOnUiThread(() -> { getWindow().setStatusBarColor(android.graphics.Color.parseColor(colour)); web.setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0); });
     }
     @JavascriptInterface public void save(String name, String data) {
       byte[] b = Base64.decode(data, Base64.DEFAULT);

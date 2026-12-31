@@ -2,10 +2,12 @@
 <resources>
   <color name="green">#0b4632</color>
   <color name="white">#ffffff</color>
+  <color name="paper">#f3f0e8</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:statusBarColor">@color/green</item>
+    <item name="android:statusBarColor">@color/paper</item>
+    <item name="android:windowLightStatusBar">true</item>
     <item name="android:navigationBarColor">#000000</item>
-    <item name="android:windowBackground">@color/green</item>
+    <item name="android:windowBackground">@color/paper</item>
     <item name="android:colorAccent">@color/green</item>
   </style>
 </resources>

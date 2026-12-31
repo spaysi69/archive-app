@@ -28,6 +28,22 @@ By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the co
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
 
+## The telephone application, redrawn (2.0)
+
+For the street only (*Éclairage public*, telephones): nothing changes on the computers.
+
+- **The commune's emblem draws itself when the application opens**, as on the computers, in three seconds, by day or by night,
+  then takes its place at the top of the map. A touch goes straight to the map.
+- **After a fault, the photo is offered at once**, then *Suivant* for the next pole.
+- **The kinds of fault have their pictograms**, and the record card is filled by touching: lamp, power, support, height.
+- **What was just recorded is said just above the buttons**, with *Annuler* under the thumb. A ring on the map shows the pole answered.
+- **Push the panel left or right** to change pole; pull a page down to close it; the telephone's *back* closes what is open.
+- The menu shows **what was done today**: poles checked, faults, photos. The list of quarters starts with the one you are in and
+  shows how far each has got.
+- With its first map, the telephone offers to keep the satellite image, so that the street no longer needs the internet.
+- Telephones already linked take the new screens by themselves, the next time they are opened with a network, and keep their
+  work. To have the new opening screen of Android as well, install the application again over the old one.
+
 ## What changed in 1.30.1
 
 - **Fewer questions to the internet service.** SIGRAM asked every ten seconds whether another computer had recorded something,
