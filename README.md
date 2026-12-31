@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.30.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.30.0** (see `VERSION`). The installer in this folder holds the same version: a new computer starts on it.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -14,7 +14,7 @@ irm https://raw.githubusercontent.com/spaysi69/archive-app/main/install.ps1 | ie
 
 It downloads the latest installer, checks its SHA-256 fingerprint against the one published here, and opens it. The same command also updates an existing installation.
 
-Or take the installer from the **Releases** page (on the right): download `Archive-Setup-1.9.1.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
+Or take the installer from the **Releases** page (on the right): download the latest `Archive-Setup-x.y.z.exe` and double-click it. Because the app is not code-signed yet, Windows may show *"Windows protected your PC"*: click **More info**, then **Run anyway**.
 
 Without a release: click the green **Code** button, **Download ZIP**, unzip it, and double-click **Install.bat**. It joins the two installer parts and starts the installer.
 
@@ -42,6 +42,9 @@ For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive st
 - The search also finds a cabinet by its audit number, its meter or its contract. The report for the council has the electricity
   bills and the state of the cabinets.
 - Your poles, states, photos and links are not touched.
+- **A new computer has everything from the first sign-in.** The installer now holds this version: install, type your name and
+  password, and the inventory and Éclairage public arrive by themselves. Before, the installer opened an old version that asked
+  for a shared folder first. Each account sees the sections the administrator gave it.
 
 ## What changed in 1.29.0
 

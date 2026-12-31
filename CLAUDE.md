@@ -14,6 +14,7 @@ There is no `src/` folder in this repository: the app is in `updates/`, each fil
 node tools/app.mjs unpack /tmp/sigram      # the source, in a normal folder outside the repository
 node tools/app.mjs pack /tmp/sigram        # back into a release, after raising "version" in its package.json
 node tools/app.mjs check                   # is the release complete and consistent?
+python3 tools/installer.py                 # puts this version inside the installer, for new computers (some minutes)
 ```
 
 Before packing, add a `## What changed in x.y.z` section to `README.md`, in words the staff would understand. `check` asks for it.
