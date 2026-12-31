@@ -1,6 +1,6 @@
 # SIGRAM — Commune Ait Melloul
 
-**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.27.1** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
+**Système intégré de gestion des ressources, des archives et du matériel** (formerly *Archive*). Desktop software for Windows. Current version: **1.28.0** (see `VERSION`). The installer in this folder is 1.10.16; it updates itself to the latest version on first start.
 
 The installer and the program file keep their first names (`Archive-Setup`, `Archive.exe`) so that existing installations update in place and keep all their data.
 
@@ -27,6 +27,16 @@ From 1.8.0 on, an update downloads **only the files that changed** (usually a fe
 By hand: download the new `Archive-Setup-x.y.z.exe` and open it. It finds the copy that is already installed, shows the installed version next to the new one, and updates it in place. Your documents, the register, the API keys and the settings are kept. Archive is closed during the update if it is open.
 
 For a quiet update with no windows, run `Archive-Setup-x.y.z.exe /S`. Archive starts again by itself when it is done.
+
+## What changed in 1.28.0
+
+- **Selecting**: Shift + click ticks every line from the last one ticked to this one; Ctrl + click on a line adds it. Above 600 lines,
+  « Sélectionner les … » takes the whole list.
+- **Imprimer la liste**: any selection, in every tab of Biens, prints as « Situation des biens »: number, designation, quantity, section,
+  situation, place, condition, last paper and value, with a total and a summary by situation.
+- **Vehicles and machines (section 03)** no longer have a label of their own: the plate identifies them. It is shown in the list, on the
+  sheet and on the papers, and finds or counts a vehicle when typed. Their number and QR code stay in the register. Those without a plate
+  are listed (« Véhicules sans immatriculation ») and are a step of the Feuille de route.
 
 ## What changed in 1.27.1
 
